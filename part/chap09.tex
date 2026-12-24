@@ -19,7 +19,7 @@
 \[p(A):=\sum_{k=0}^nc_kA^k=c_0I+c_1A+\ldots+c_nA^n\]
 则此式的结果是零{\bf 矩阵}。
 
-仅仅是将行列式$\det(A-\lambda I)$中的$\lambda$替换为$A$，并不能清晰地说明为何会得到相同的结果。并且，容易看出（除了$1\times 1$矩阵的例外情况），结果甚至不是同类对象。也即：$A-AI$是零{\bf 矩阵}，且其行列式是\textbf{数}$0$；但$p(A)$是矩阵，并且该定理说的是这个矩阵为零{\bf 矩阵}。那么上面的证明就是牛头不对马嘴：即便定理陈述中和证明中都说的是“零”，但这两个“零”并不相同——分别是数零和零矩阵！
+仅仅是将行列式$\det(A-\lambda I)$中的$\lambda$替换为$A$，并不能清晰地说明为何会得到相同的结果。并且，容易看出（除了$1\times 1$矩阵的平凡情况），结果甚至不是同类对象。也即：$A-AI$是零{\bf 矩阵}，且其行列式是\textbf{数}$0$；但$p(A)$是矩阵，并且该定理说的是这个矩阵为零{\bf 矩阵}。那么上面的证明就是牛头不对马嘴：即便定理陈述中和证明中都说的是“零”，但这两个“零”并不相同——分别是数零和零矩阵！
 
 我们呈上另一种证明，它的思路基于分析学。
 
@@ -56,7 +56,7 @@
     定义子空间$E_k:=\operatorname{span}\{\mathbf{e}_1,\mathbf{e}_2,\dots,\mathbf{e}_k\}$，其中$\mathbf{e}_1,\mathbf{e}_2,\dots,\mathbf{e}_n$是$\mathbb{C}^n$的标准基。因为$A$的矩阵是上三角的，所以子空间$E_k$是算子$A$的所谓{\bf 不变}子空间，即$AE_k\subset E_k$（即$A\mathbf{v}\in E_k$对所有$\mathbf{v}\in E_k$成立）。此外，因为对任意$\mathbf{v}\in E_k$与任意$\lambda$有\[(A-\lambda I)\mathbf{v}=A\mathbf{v}-\lambda \mathbf{v}\in E_k,\]
     （这是因为$A\mathbf{v}$和$\lambda \mathbf{v}$都属于$E_k$），于是$(A-\lambda I)E_k\subset E_k$，即$E_k$是$A-\lambda I$的不变子空间。
 
-    我们还可进一步描述子空间$(A-\lambda_k I)E_k$。首先，$(A-\lambda_k I)\mathbf{e}_k\in$\linebreak $\operatorname{span}\{\mathbf{e}_1,\mathbf{e}_2,\dots,\mathbf{e}_{k-1}\}$，这是因为$(A-\lambda_k I)$的矩阵的第$k$列只有前$k-1$个元素是非零的。此外，对$j<k$有$(A-\lambda_k I)\mathbf{e}_j\in E_j\subset E_k$（因为$E_j$是$A-\lambda_k I$的不变子空间）。
+    我们还可进一步描述子空间$(A-\lambda_k I)E_k$。首先，$(A-\lambda_k I)\mathbf{e}_k\in$\linebreak $\operatorname{span}\{\mathbf{e}_1,\mathbf{e}_2,\dots,\mathbf{e}_{k-1}\}$，这是因为$(A-\lambda_k I)$的矩阵的第$k$列只有前$k-1$个元素可能非零。此外，对$j<k$有$(A-\lambda_k I)\mathbf{e}_j\in E_j\subset E_k$（因为$E_j$是$A-\lambda_k I$的不变子空间）。
 
     任取向量$\mathbf{v}\in E_k$。由$E_k$的定义，其可表示为向量$\mathbf{e}_1,\mathbf{e}_2,\dots,\mathbf{e}_k$的线性组合。因为所有向量$\mathbf{e}_1,\mathbf{e}_2,\dots,\mathbf{e}_k$都被$A-\lambda_k I$变换为$E_{k-1}$中的向量，所以
     \begin{equation}\label{triangle_invariant}
@@ -101,7 +101,7 @@
 
 \begin{theorem}[谱映射定理]\label{thm:spectral_mapping}
     对方阵$A$和任意多项式$p$，\[\sigma(p(A))=p(\sigma(A)).\]
-    换言之，$\mu$ 是$p(A)$的特征值，当且仅当$\mu=p(\lambda)$对$A$的特征值$\lambda$成立。
+    换言之，$\mu$ 是$p(A)$的特征值，当且仅当$A$有某个特征值$\lambda$使得$\mu=p(\lambda)$成立。
 \end{theorem}
 
 注意，如前所述，该定理不涉及特征值的重数。
@@ -117,7 +117,7 @@
 \end{corollary}
 
 \begin{proof}[定理~\ref{thm:spectral_mapping}~的证明]
-    如上讨论的，包含关系\[p(\sigma(A))\subset \sigma(p(A))\]是平凡的。
+    如上讨论的，包含关系$p(\sigma(A))\subset \sigma(p(A))$是平凡的。
 
     为证明反方向的包含关系$\sigma(p(A))\subset p(\sigma(A))$，取$\mu\in \sigma(p(A))$。记$q(z)=p(z)-\mu$，因此$q(A)=p(A)-\mu I$。因为$\mu\in \sigma(p(A))$，所以算子$q(A)=p(A)-\mu I$不可逆。
 
@@ -395,7 +395,7 @@
     令$A$为幂零算子。一串满足 \eqref{chain_relation_1} 和 \eqref{chain_relation_2} 的非零向量$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{p}$称为$A$的{\bf 广义特征向量链}。向量$\mathbf{v}_1$称为该链的{\bf 首向量}，而向量$\mathbf{v}_p$称为该链的{\bf 尾向量}，数$p$称为该链的{\bf 长度}。
 \end{definition*}
 \begin{remark*}
-    对于一个任意的算子，也可写出类似的定义。此式，所有向量$\mathbf{v}_k$必须属于同一广义特征空间$E_\lambda$，且它们必须满足恒等式
+    任意的算子也有类似的定义。此时，所有向量$\mathbf{v}_k$必须属于同一广义特征空间$E_\lambda$，且它们必须满足恒等式
     \[(A-\lambda I)\mathbf{v}_{1}=\mathbf{0},\quad(A-\lambda I)\mathbf{v}_{k+1}=\mathbf{v}_{k},\quad k=1,2,\ldots,p-1.\]
 \end{remark*}
 \begin{theorem}\label{thm:cycle_li}

@@ -43,7 +43,7 @@
 
 \section{线性方程组的解、阶梯形和简化阶梯形}
 
-线性方程组是用{\bf 高斯-若尔当消元法}（有时也称为{\bf 行化简}）来求解的。通过对线性方程组的增广矩阵的行做变换（也即对方程做变换），我们将其化为一简单的形式——即所谓{\bf 阶梯形}。当线性方程组具有{\bf 阶梯形}时，我们就很容易写出其解。\index{高斯-若尔当消元法（Gauss-Jordan elimination）}\index{行化简（row reduction）}
+线性方程组是用{\bf 高斯-若尔当消元法}（有时也称为{\bf 行化简}）来求解的。通过对线性方程组的增广矩阵的行做变换（也即对方程做变换），我们将其化为一简单的形式——即所谓{\bf 阶梯形}。当线性方程组具有{\bf 阶梯形}时，我们就很容易写出其解。\index{高斯-若尔当消元法（Gauss-Jordan elimination）}\index{杭@行化简（row reduction）}
 
 \subsection{行变换}
 
@@ -110,13 +110,13 @@
 \]
 即将第$k$行加上第$j$行的$a$倍，并保持其他行不变。
 
-要看出与这些矩阵相乘能实现上述效果，只需要观察列向量乘以这些矩阵会发生什么变化。
+要看出这些矩阵确实能实现上述行变换，只需要观察它们分别怎样作用于列向量。
 \begin{center}
   \fbox{\parbox{0.8\linewidth}{一种描述（或记忆）这些初等矩阵的方式是：它们是向恒等矩阵$I$施加对应行变换的结果。}}
 \end{center}
 注意所有初等矩阵都可逆（这对应于行变换的可逆性）。第一个矩阵的逆就是其本身。要得到第二个矩阵的逆，只需将$a$换成$1/a$。最后，通过将$a$换成$-a$可得第三个矩阵的逆。这些逆的正确性同样可通过观察列向量乘以它们会发生何种变化来检验。
 
-因此，对方程组$A\mathbf{x}=\mathbf{b}$的增广矩阵做行变换等价于向该方程组左端乘以一个特殊的可逆矩阵$E$。在等式$A\mathbf{x}=\mathbf{b}$两端左乘$E$可得，方程\[A\mathbf{x}=\mathbf{b}\]的任意解也是方程\[EA\mathbf{x}=E\mathbf{b}\]的解。将这个方程左乘$E^{-1}$可得，其任意解是下述方程\[E^{-1}EA\mathbf{x}=E^{-1}E\mathbf{b}\]的解，也就是原方程$A\mathbf{x}=\mathbf{b}$的解。因此，行变换不改变方程组的解集。
+因此，对方程组$A\mathbf{x}=\mathbf{b}$的增广矩阵做一次行变换，等价于在等式两端同时左乘一个特定的可逆矩阵$E$。在等式$A\mathbf{x}=\mathbf{b}$两端左乘$E$可得，方程\[A\mathbf{x}=\mathbf{b}\]的任意解也是方程\[EA\mathbf{x}=E\mathbf{b}\]的解。将这个方程左乘$E^{-1}$可得，其任意解是下述方程\[E^{-1}EA\mathbf{x}=E^{-1}E\mathbf{b}\]的解，也就是原方程$A\mathbf{x}=\mathbf{b}$的解。因此，行变换不改变方程组的解集。
 
 \subsection{行化简}
 
@@ -377,7 +377,7 @@
   \end{probenumerate}
   哪些向量组是$\CC^3$的基？
   \item 多项式$x^{3}+2x,x^{2}+x+1,x^{3}+5$能否生成（张成）$\mathbb{P}_3$？证明你的结论。
-  \item $\mathbb{F}^4$中的$5$个向量是否线性无关？证明你的结论。
+  \item $\mathbb{F}^4$中的$5$个向量有可能线性无关吗？说明理由。
   \item 证明或证伪：若方阵（$n\times n$矩阵）$A$的列是线性无关的，那么$A^2=AA$的列也是。
   \item 证明或证伪：若方阵（$n\times n$矩阵）$A$的列是线性无关的，那么$A^3=AAA$的列也是。
   \item 证明：如果方程$A\mathbf{x}=\mathbf{0}$有唯一解（即$A$的阶梯形每列都有主元），那么$A$是左可逆的。
@@ -532,7 +532,7 @@
   此外，若$\dim V= \dim W$，则$V=W$（仍假设$V$是$W$的子空间）。
 \end{theorem}
 \begin{remark*}
-  这定理初看上去索然无味——似乎只是命题 \ref{prop:arbit_li_no_more} 的简单推论。然而，仅在已有$V$的基时，才能应用命题 \ref{prop:arbit_li_no_more}。但此处我们只有$W$的基，并且无法确定该基中有多少向量属于$V$。事实上，$W$的这个基中可能没有一个向量属于$V$——很容易举出这样的例子。
+  这个定理乍一看似乎再平常不过了——似乎只是命题 \ref{prop:arbit_li_no_more} 的简单推论。然而，仅在已有$V$的基时，才能应用命题 \ref{prop:arbit_li_no_more}。但此处我们只有$W$的基，并且无法确定该基中有多少向量属于$V$。事实上，$W$的这个基中可能没有一个向量属于$V$——很容易举出这样的例子。
 \end{remark*}
 
 \begin{proof}[定理~\ref{thm:subspace_finite_dimensional}~的证明]
@@ -822,7 +822,7 @@
     \item 秩为$n$的$n\times n$矩阵是可逆的。
   \end{probenumerate}
   \item 一个$54\times 37$矩阵的秩为$31$。它的四个基本子空间维数是多少？
-  \item 计算下列矩阵的四个基本子空间的秩和基：
+  \item 计算下列各矩阵的秩，并分别求出其四个基本子空间的一个基。
   \[\begin{pNiceMatrix}[margin]1&1&0\\0&1&1\\1&1&0\end{pNiceMatrix},\quad\begin{pNiceMatrix}[margin]1&2&3&1&1\\1&4&0&1&2\\0&2&-3&0&1\\1&0&0&0&0\end{pNiceMatrix}.\]
   \item 证明：若$A:X\to Y$，且$V$是$X$的子空间，那么$\dim AV\le\rank A$。（$AV$此处表示将子空间$V$经$A$变换，即$AV$中的任意向量都可表示为$A\mathbf{v},\mathbf{v}\in V$）据此推导$\rank(AB)\le\rank A$。
   \begin{remark*}

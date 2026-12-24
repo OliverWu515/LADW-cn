@@ -121,7 +121,7 @@ $\mathbb{R}^n$上的双线性型是具有两个自变量$\mathbf{x},\mathbf{y}\i
     $Q$的矩阵是\[A=\begin{pNiceMatrix}[margin]2&1\\1&2\end{pNiceMatrix}.\]
     正交对角化该矩阵，可将其表示为\[A=U\begin{pNiceMatrix}[margin]3&0\\0&1\end{pNiceMatrix}U^*,\quad\text{其中}\quad U=\frac{1}{\sqrt{2}}\begin{pNiceMatrix}[margin]1&-1\\1&1\end{pNiceMatrix},\]
     或等价地写为\[U^*AU=\begin{pNiceMatrix}[margin]3&0\\0&1\end{pNiceMatrix}=:D.\]
-    集合$\{\mathbf{y}:(D\mathbf{y},\mathbf{y})=1\}$是椭圆，半长轴为$1/\sqrt3$和$1$。因此集合$\{\mathbf{x}\in\mathbb{R}^2:(A\mathbf{x},\mathbf{x})=1\}$是相同的椭圆，只不过是在基$(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}})^{T},(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}})^{T}$下；或等价地说，相同的椭圆，只不过旋转了$\pi/4$。
+    集合$\{\mathbf{y}:(D\mathbf{y},\mathbf{y})=1\}$是椭圆，半轴长为$1/\sqrt3$和$1$。因此集合$\{\mathbf{x}\in\mathbb{R}^2:(A\mathbf{x},\mathbf{x})=1\}$是相同的椭圆，只不过是在基$(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}})^{T},(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}})^{T}$下；或等价地说，相同的椭圆，只不过旋转了$\pi/4$。
 \end{example*}
 
 \subsection{非正交对角化}\label{subsec:diag_row_column_operation}
@@ -367,7 +367,7 @@ $\mathbb{R}^n$上的双线性型是具有两个自变量$\mathbf{x},\mathbf{y}\i
 \end{theorem}
 
 \begin{proof}
-  由正交分解容易得证。的确如此：$A$关于一个规范正交基的矩阵是对角的，而对于对角矩阵，该定理是平凡的。
+  由正交对角化立即可得。事实上，存在一个规范正交基，使 $A$ 在该基下的矩阵为对角阵，而对角阵的情形是显然的。
 \end{proof}
 
 \begin{remark*}
@@ -515,7 +515,7 @@ $\min\max$的定义是类似的。
   \item \label{ex:4_4_6} 求出$3\times 3$实对称矩阵$A$，满足$a_{1,1}>0$，$\det A_k\ge 0$对$k=2,3$成立，但$A$不是正半定的。
 \end{problemset}
 
-\section{正定型和内积}
+\section{正定型和内积}\label{sec:positive_forms_inner_products}
 
 令$V$是内积空间，并令${\mathcal{B}}=\{\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{n}\}$是$V$的基（不一定是正交的）。令矩阵$G=\{g_{j,k}\}_{j,k=1}^n$定义为
 \[g_{j,k}=(\mathbf{v}_k,\mathbf{v}_j).\]
