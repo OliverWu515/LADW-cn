@@ -5,7 +5,7 @@
 
 \section{向量空间}\label{sec:vector_space}
 
-向量空间$V$是一系列对象所构成的（非空）集合，这些对象称为向量（本书中以粗体小写字母表示，例如$\mathbf{v}$）。其上还定义了两种运算——向量的加法以及向量与数（标量）的乘法\footnote{我们需要让向量和其他对象看起来有些区别，因此在本书中我们使用粗体小写字母来表示向量，并用正体小写字母来表示数（标量）。一些（进阶的）教材中，拉丁字母用于表示向量而希腊字母用于表示标量；更为进阶的教材里，任意字母可用于表示任意对象，而读者须从上下文推断每个符号的含义。我认为，尤其对于初学者而言，对不同对象加以视觉上的区分是有助于理解的，因此总用粗体小写字母来表示向量。在黑板上，则用箭头来标识向量（如$\vec{v}$所示）。}，这两种运算满足所得结果总属于$V$，以及以下的八条性质（所谓向量空间的{\bf 公理}）：
+向量空间$V$是一系列对象所构成的（非空）集合，这些对象称为向量（本书中以粗体小写字母表示，例如$\mathbf{v}$）。其上还定义了两种运算——向量的加法以及向量与数（标量）的乘法\footnote{我们需要让向量和其他对象看起来有些区别，因此在本书中我们使用粗体小写字母来表示向量，并用正体小写字母来表示数（标量）。一些（进阶的）教材中，拉丁字母用于表示向量而希腊字母用于表示标量；更为进阶的教材里，任意字母可用于表示任意对象，而读者须从上下文推断每个符号的含义。我认为，尤其对于初学者而言，对不同对象加以视觉上的区分是有助于理解的，因此总用粗体小写字母来表示向量。在黑板上，则用箭头来标识向量（如$\vec{v}$所示）。}，这两种运算满足结果总属于$V$，以及下面八条性质（所谓向量空间的{\bf 公理}）：
 
 前 4 条性质是关于加法的：%\marginpar{\small 问题来了：“这些性质怎么记得住呢？”回答是，不需要刻意去记，详见后文！}
 \begin{enumerate}
@@ -30,35 +30,35 @@
 \end{enumerate}
 
 \begin{remark*}
-    上述性质看起来很难记忆，但其实没必要记——它们不过是标量代数的运算律，而这些内容你在中学期间就已经熟知。唯一新出现的难点是，你需要理解运算可作用的对象。你可以将向量相加，也可以将向量与数（标量）相乘。当然，你还可以对于数进行之前你学过的所有运算。然而，你不能将两个向量相乘，或将向量和数加在一起。
+    上述性质看起来很难记忆，但其实没必要记——它们不过是标量代数的运算律，而这些内容你在中学期间就已经熟知。这里唯一的新问题是，哪些运算可以作用于哪些对象。你可以将向量相加，也可以将向量与数（标量）相乘。当然，你还可以对于数进行之前你学过的所有运算。然而，你不能将两个向量相乘，或将向量和数加在一起。
 \end{remark*}
 
 \begin{remark*}
     容易证明，零向量$\mathbf{0}$是唯一的，并且对于给定$\mathbf{v}\in V$，其加法逆元$-\mathbf{v}$也是唯一的。
 
-    同样，（利用性质5、6和8）不难证明$\mathbf{0} = 0\mathbf{v}$对所有$\mathbf{v}\in V$都成立，且有$-\mathbf{v}=(-1)\mathbf{v}$。注意，在证明过程中，我们还需用到向量空间的其他性质，特别是性质3和4。
+    同样，利用性质5、6和8不难证明$\mathbf{0} = 0\mathbf{v}$对所有$\mathbf{v}\in V$都成立，且有$-\mathbf{v}=(-1)\mathbf{v}$。注意，在证明过程中，我们还需用到向量空间的其他性质，特别是性质3和4。
 \end{remark*}
 
-若标量为实数，那么我们称$V$为{\bf 实}向量空间。若标量为复数，意即我们可将向量与复数相乘，那么我们称$V$为{\bf 复}向量空间。
+若以我们熟悉的实数为标量，那么$V$称为{\bf 实}向量空间。若以复数为标量，意即我们可将向量与复数相乘，那么$V$称为{\bf 复}向量空间。
 
 注意，任何的复向量空间也是实向量空间（如果我们可以做复数乘法，那么也可以做实数乘法），但反之不成立。
 
-还可以考虑标量为任意的域\footnote{如果你不知道什么是域也不必担心，因为在这本书中我们只考虑实向量空间和复向量空间。}$\mathbb{F}$中的元素的情况。在这种情况里，我们说$V$是域$\mathbb{F}$上的向量空间。尽管本书的许多章节（特别地，第 \ref{chap:BasicNotion} 至 \ref{chap:Determinant} 章的全部内容）对于一般的域都适用，在本书中我们只考虑实向量空间和复向量空间。
+还可以考虑标量为任意的域\footnote{如果你不知道什么是域也不必担心，因为在这本书中我们只考虑实向量空间和复向量空间。}$\mathbb{F}$中的元素的情况。在这种情况里，我们说$V$是域$\mathbb{F}$上的向量空间。本书中的许多构造对于一般的域都适用，特别是第 \ref{chap:BasicNotion} 至 \ref{chap:Determinant} 章的全部内容。不过，本书只讨论实向量空间和复向量空间。
 
 如果我们不指明标量集合或使用$\mathbb{F}$来指代之，那么有关结论就对实向量空间和复向量空间都成立。如果需要区分实数和复数情形，那么我们就会说清楚到底在考虑何种情况。
 
-注意，在“任意的域上的向量空间”这一定义中，我们{\bf 要求}标量集合为域，这样我们总是可以与非零标量做除法（并且不产生余数）。于是，向量空间的标量集可以取为有理数集，但不能取为整数集。
+注意，在“任意的域上的向量空间”这一定义中，我们{\bf 要求}标量集合为域，这样，任一标量都可以除以任一非零标量，所得的商仍是标量，且没有余数。于是，向量空间的标量集可以取为有理数集，但不能取为整数集。
 
 \subsection{例子}
 \begin{example*}
-    向量空间$\mathbb{R}^n$由长度为$n$的列向量（如下）所构成：
+    向量空间$\mathbb{R}^n$由如下含有$n$个元素的列向量所构成：
     \[\mathbf{v}=\begin{pNiceMatrix}[margin]v_1\\v_2\\\vdots\\v_n\end{pNiceMatrix}\]
     其中各元素为实数。加法和乘法是逐元素定义的，也即
     \[\alpha\begin{pNiceMatrix}[margin]v_1\\v_2\\\vdots\\v_n\end{pNiceMatrix}=\begin{pNiceMatrix}[margin]\alpha v_1\\\alpha v_2\\\vdots\\\alpha v_n\end{pNiceMatrix},\quad\begin{pNiceMatrix}[margin]v_1\\v_2\\\vdots\\v_n\end{pNiceMatrix}+\begin{pNiceMatrix}[margin]w_1\\w_2\\\vdots\\w_n\end{pNiceMatrix}=\begin{pNiceMatrix}[margin]v_1+w_1\\v_2+w_2\\\vdots\\v_n+w_n\end{pNiceMatrix}\]
 \end{example*}
 
 \begin{example*}
-    向量空间$\mathbb{C}^n$同样由长度为$n$的列向量所构成，只是向量中各元素为复数。加法和乘法与$\mathbb{R}^n$中的定义相同，唯一的区别在于如今可以将向量与{\bf 复}数相乘，也即，$\mathbb{C}^n$为{\bf 复}向量空间。
+    向量空间$\mathbb{C}^n$同样由含有$n$个元素的列向量所构成，只是向量中各元素为复数。加法和乘法与$\mathbb{R}^n$中的定义相同，唯一的区别在于如今可以将向量与{\bf 复}数相乘，也即，$\mathbb{C}^n$为{\bf 复}向量空间。
 \end{example*}
 
 本书中许多结论对于$\mathbb{R}^n$和$\mathbb{C}^n$都成立，在这样的情况下，我们将使用$\mathbb{F}^n$这个记号。
@@ -72,7 +72,7 @@
 \begin{remark*}
     如上所提到的，向量空间的公理仅仅是实数或复数的通常代数运算规则，因此如果我们将标量（数）视作向量，那么所有的公理都是成立的。于是，实数集合$\mathbb{R}$是实向量空间，复数集合$\mathbb{C}$是复向量空间。
 
-    更重要的是，由于在上面的例子中，所有的向量运算（加法和标量乘法）都是逐元素进行的，因此在这些例子中向量空间的公理是自动满足的，因为这些公理对标量成立（你能看出原因吗？）。因此，无需检验这些公理，我们就能得知上述例子中的集合的确是向量空间！
+    更重要的是，在上面的例子中，所有的向量运算（加法和标量乘法）都是逐元素进行的。既然这些公理对标量成立，对上述各例中的向量也就自动成立了（你能看出为什么吗？）。这样一来，无需逐条检验公理，我们就知道这些集合确实是向量空间了！
 
     同样的道理也适用于下面的例子，此处多项式的系数充当了（上述列向量或矩阵中）各元素的角色。
 \end{remark*}
@@ -84,7 +84,7 @@
     系数$a_k$为实数时，我们就得到了一个实向量空间；系数$a_k$为复数时，此空间则为复向量空间。同样，仅在有必要的时候我们才说明考虑的是实数情形还是复数情形，否则所讨论的内容在两种情况下都适用。
 \end{example*}
 
-{\bf 问题：}上面这几个例子中的零向量是什么？
+{\bf 问题：}上面这几个例子中，零向量各是什么？
 
 \subsection{矩阵记号}\label{subsec:matrix_notation}
 
@@ -104,7 +104,7 @@
 
 形式化定义是：$(A^T)_{j,k}=(A)_{k,j}$，意为：$A^T$的第$j$行第$k$列的元素等于$A$的第$k$行第$j$列的元素。
 
-就线性变换而言，矩阵的转置有一种很优美的阐释，也即其能导出所谓{\bf 伴随}变换，我们将在后面详细研究它，目前转置仅仅是一种有用的形式运算。
+就线性变换而言，矩阵的转置有一种很优美的阐释，也即其能导出所谓{\bf 伴随}变换，我们将在后面详细研究它，目前先把转置看成一种有用的形式运算。
 
 转置的用处首先在于使我们得以将列向量$\mathbf{x}\in\mathbb{F}^n$（回想一下，$\mathbb{F}$是指$\mathbb{R}$或$\mathbb{C}$）写为$\mathbf{x} = (x_1,x_2,\dots,x_n)^T$。如果我们将列向量竖着写，那么其占据的空间就会大大增加。
 
@@ -112,9 +112,9 @@
 \item 令$\mathbf{x}=(1,2,3)^{T},\mathbf{y}=(y_{1},y_{2},y_{3})^{T},\mathbf{z}=(4,2,1)^{T}$。计算$2\mathbf{x},3\mathbf{y},\mathbf{x}+2\mathbf{y}-3\mathbf{z}$。
 \item 下面哪些集合（具有自然的加法和标量乘法运算）是向量空间？论证你的回答。
 \begin{probenumerate}
-    \item 所有区间$[0,1]$上的连续函数所成的集合；
-    \item 所有区间$[0,1]$上的非负函数所成的集合；
-    \item 所有次数{\bf 恰}为$n$的多项式所成的集合；
+    \item 区间$[0,1]$上的所有连续函数所成的集合；
+    \item 区间$[0,1]$上的所有非负函数所成的集合；
+    \item 次数{\bf 恰}为$n$的所有多项式所成的集合；
     \item 所有$n\times n$对称矩阵所成的集合，即所有满足$A^T=A$的矩阵$A=\{a_{j,k}\}_{j,k=1}^n$所成的集合。\index{矩阵（matrix）!对称$\sim$（symmetric）}
 \end{probenumerate}
 \item 判断正误：
@@ -170,7 +170,7 @@
 
     这就是说，若$\mathbf{v}=\sum_{k=1}^{n}\alpha_{k}\mathbf{v}_{k}$且$\mathbf{w}=\sum_{k=1}^{n}\beta_{k}\mathbf{v}_{k}$，则
     \[\mathbf{v}+\mathbf{w}=\sum_{k=1}^n\alpha_k\mathbf{v}_k+\sum_{k=1}^n\beta_k\mathbf{v}_k=\sum_{k=1}^n(\alpha_k+\beta_k)\mathbf{v}_k,\]
-    即为了得到求和结果的坐标所构成的列向量，只需将各求和项的坐标所构成的列向量相加。类似地，为了得到$\alpha\mathbf{v}$的坐标，我们只需将$\mathbf{v}$的坐标所构成的列向量乘以$\alpha$。
+    即要得到两个向量之和的坐标列，只需将这两个向量的坐标列相加。类似地，要求$\alpha\mathbf{v}$的坐标列，我们只需将$\mathbf{v}$的坐标列乘以$\alpha$。
 \end{remark}
 
 这个注记很重要，整本书都会用到它。它使我们得以将适用于标准向量空间$\mathbb{F}^n$的各种表述迁移至具有基$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{n}$的向量空间$V$。
@@ -192,7 +192,7 @@
 
 显然，任一基都是张成（完备）向量组。并且，如果我们向基$\mathbf{v}_{1},$ $\mathbf{v}_{2},\ldots,\mathbf{v}_{n}$中加入若干向量$\mathbf{v}_{n+1},\ldots,\mathbf{v}_{p}$，那么新的向量组是张成（完备）向量组。的确如此：我们可以将任意向量表示成$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,$ $\mathbf{v}_{n}$的线性组合，并直接忽略新加入的向量（取对应的系数$\alpha_k=0$）。
 
-现在，让我们将注意力转向唯一性。我们不想产生存在性方面的顾虑，因此我们考虑零向量$\mathbf{0}$，其总是能够以线性组合式表出。
+现在来看唯一性。为了暂且撇开表示是否存在的问题，我们考虑零向量$\mathbf{0}$，因为它总能以线性组合式表出。
 
 \begin{definition*}
     若线性组合$\alpha_{1}\mathbf{v}_{1}+\alpha_{2}\mathbf{v}_{2}+\ldots+\alpha_{p}\mathbf{v}_{p}$中有$\alpha_k = 0\ \forall k$，则称其是{\bf 平凡的}\index{线性组合（linear combination）!平凡$\sim$（trivial）}。
@@ -214,8 +214,8 @@
 
 换种方式表述该定义，我们可以说，向量组$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{p}$是线性相关的，当且仅当存在标量$\alpha_1,\alpha_2,\ldots,\alpha_p$且$\sum_{k=1}^{p}|\alpha_{k}|\neq0$使得\[\sum_{k=1}^p\alpha_k\mathbf{v}_k=\mathbf{0}.\]
 
-还有一种定义（以方程的语言表述）是：向量组$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{p}$是线性相关的，当且仅当方程\[x_1\mathbf{v}_1+x_2\mathbf{v}_2+\ldots+x_p\mathbf{v}_p=\mathbf{0}\]
-（未知数为$x_k$）有非平凡解。此处的“非平凡”还是指至少一个$x_{k}$是非零的，并可写作$\sum_{k=1}^{p}|x_{k}|\neq0$。
+还有一种定义是用方程来表述的：向量组$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{p}$是线性相关的，当且仅当方程\[x_1\mathbf{v}_1+x_2\mathbf{v}_2+\ldots+x_p\mathbf{v}_p=\mathbf{0}\]
+（未知数为各$x_k$）有非平凡解。此处的“非平凡”还是指至少一个$x_{k}$是非零的，并可写作$\sum_{k=1}^{p}|x_{k}|\neq0$。
 
 以下命题给出了线性相关组的又一种描述。
 \begin{proposition}
@@ -266,7 +266,7 @@
 
     设它不是线性无关的，即它是线性相关的。那么存在向量$\mathbf{v}_k$，其可被表示为向量$\mathbf{v}_j,j\ne k$的线性组合。
 
-    因为$\mathbf{v}_k$可被表示为向量$\mathbf{v}_j,j\ne k$的线性组合，所以$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{p}$的任意线性组合都可被除了$\mathbf{v}_{k}$之外的向量（即$\mathbf{v}_j,1\le j\le p, j\ne k$）的线性组合表示。因此，如果我们去除向量$\mathbf{v}_k$，新向量组将仍是完备的。
+    因为$\mathbf{v}_k$可被表示为向量$\mathbf{v}_j,j\ne k$的线性组合，所以$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{p}$的任意线性组合都可改写成除$\mathbf{v}_{k}$之外的向量（即$\mathbf{v}_j,1\le j\le p, j\ne k$）的线性组合。因此，如果我们去除向量$\mathbf{v}_k$，新向量组将仍是完备的。
 
     若新向量组是线性无关的，那么我们达成了目标。若仍不是，则重复上述过程。
 
@@ -328,7 +328,7 @@
 你之前已经和线性变换打过交道了——可能你还未曾意识到这一点。请看下面示出的例子。
 
 \begin{example*}
-    微分：令$V=\mathbb{P}_n$（次数至多为$n$的多项式所成的集合），$W=\mathbb{P}_{n-1}$，并令$T:\mathbb{P}_n\to \mathbb{P}_{n-1}$为微分算子
+    微分：令$V=\mathbb{P}_n$（次数至多为$n$的多项式所成的集合），$W=\mathbb{P}_{n-1}$，并令$T:\mathbb{P}_n\to \mathbb{P}_{n-1}$为微分映射
     \[T(p):=p^{\prime}\quad\forall p\in\mathbb{P}_n.\]
     因为$(f+g)^{\prime}=f^{\prime}+g^{\prime}$且$(\alpha f)^{\prime}=\alpha f^{\prime}$，所以这是一个线性变换。
 \end{example*}
@@ -345,9 +345,7 @@
 \end{figure}
 
 \begin{example*}
-    反射：在本例中$V=W=\mathbb{R}^2$，变换$T_{\gamma}:\mathbb{R}^2\to\mathbb{R}^2$是关于第一轴的反射。可以从几何的角度证明该变换为线性的，但我们将用另一种方法来证明。
-
-    方法是：写出$T$的表达式\[T\left(\begin{pNiceMatrix}[margin]x_1\\x_2\end{pNiceMatrix}\right)=\begin{pNiceMatrix}[margin]x_1\\-x_2\end{pNiceMatrix}\]
+    反射：在本例中$V=W=\mathbb{R}^2$，变换$T:\mathbb{R}^2\to\mathbb{R}^2$是关于第一轴的反射。可以从几何的角度证明该变换为线性的，但我们将用另一种方法来证明，即写出$T$的表达式\[T\left(\begin{pNiceMatrix}[margin]x_1\\x_2\end{pNiceMatrix}\right)=\begin{pNiceMatrix}[margin]x_1\\-x_2\end{pNiceMatrix}\]
     根据该式，我们很容易检验该变换是线性的。
 \end{example*}
 
@@ -361,7 +359,7 @@
 
 线性变换$T:\mathbb{F}^n\to\mathbb{F}^m$也可用一乘法表示，不过不是与标量相乘，而是与矩阵相乘。
 
-我们来看看是如何乘的。令$T:\mathbb{F}^n\to\mathbb{F}^m$为一线性变换。为了对所有向量$\mathbf{x}\in\mathbb{F}^{n}$计算$T(\mathbf{x})$，我们需要什么信息呢？我的观点是，知道$T$作用于$\mathbb{F}^{n}$的标准基$\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n$的结果就足够了。也即，知道$\mathbb{F}^m$中的这$n$个向量（若干长度为$m$的向量）就足够了：
+我们来看看是如何乘的。令$T:\mathbb{F}^n\to\mathbb{F}^m$为一线性变换。为了对所有向量$\mathbf{x}\in\mathbb{F}^{n}$计算$T(\mathbf{x})$，我们需要什么信息呢？我的观点是，知道$T$作用于$\mathbb{F}^{n}$的标准基$\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n$的结果就足够了。也即，知道$\mathbb{F}^m$中的这$n$个向量（每个向量有 $m$ 个元素）就足够了：
 \[\mathbf{a}_1:=T(\mathbf{e}_1),\quad\mathbf{a}_2:=T(\mathbf{e}_2),\quad\ldots,\quad\mathbf{a}_n:=T(\mathbf{e}_n).\]
 的确如此：令\[\mathbf{x}=\begin{pNiceMatrix}[margin]x_1\\x_2\\\vdots\\x_n\end{pNiceMatrix}.\]
 那么$\mathbf{x}=x_{1}\mathbf{e}_{1}+x_{2}\mathbf{e}_{2}+\ldots+x_{n}\mathbf{e}_{n}=\sum_{k=1}^{n}x_{k}\mathbf{e}_{k}$，且有
@@ -378,14 +376,14 @@
 
 因此，矩阵-向量乘法应该按照下述“{\bf 列乘以坐标}”法则来进行：
 \begin{center}
-    \fbox{将矩阵的各列与向量的对应坐标相乘。}
+    \fbox{将矩阵的各列与向量的对应坐标相乘，再将这些结果相加。}
 \end{center}
 
 \begin{example*}
     \[\begin{pNiceMatrix}[margin]1&2&3\\3&2&1\end{pNiceMatrix}\begin{pNiceMatrix}[margin]1\\2\\3\end{pNiceMatrix}=1\begin{pNiceMatrix}[margin]1\\3\end{pNiceMatrix}+2\begin{pNiceMatrix}[margin]2\\2\end{pNiceMatrix}+3\begin{pNiceMatrix}[margin]3\\1\end{pNiceMatrix}=\begin{pNiceMatrix}[margin]14\\10\end{pNiceMatrix}.\]
 \end{example*}
 
-“列乘以坐标”法则很适于并行计算，在之后的一些理论推导中也很重要。
+“列乘以坐标”法则很适于并行计算，在之后的一些理论构造中也很重要。
 
 不过，当手工进行计算时，逐元素计算更为方便。这种计算可按以下“{\bf 行乘以列}”法则来进行：
 \begin{center}
@@ -416,15 +414,15 @@
     \item 要得到线性变换$T:\mathbb{F}^{n}\to\mathbb{F}^{m}$的矩阵，我们需要将向量$\mathbf{a}_{k}=T\mathbf{e}_{k}$（其中$\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n$是$\mathbb{F}^n$的标准基）组合成一个矩阵：该矩阵的第$k$列是$\mathbf{a}_{k},k=1,2,\dots,n$。
     \item 若线性变换$T$的矩阵$A$是已知的，那么$T(\mathbf{x})$能通过矩阵-向量乘法$T(\mathbf{x})=A\mathbf{x}$求出。矩阵-向量乘法可用“列乘以坐标”或“行乘以列”法则来运算。
     
-    后者更适于手工运算，而前者更适用于并行计算机且将被用于各种理论推导中。
+    后者更适于手工运算，而前者更适用于并行计算机且将被用于各种理论构造中。
 \end{itemize}
 
 对线性变换$T:\mathbb{F}^{n}\to\mathbb{F}^{m}$，其矩阵常记作$[T]$。不过，人们往往不区分线性变换及其矩阵，并常对两者用相同的记号。不致混淆时，我们也会用同样的符号来表示线性变换和其矩阵。
 
-因为线性变换本质上就是乘法，因此常用记号$T\mathbf{v}$而不是$T(\mathbf{v})$表示。我们也会用前者。注意，代数运算的一般顺序仍然适用，也即，$T\mathbf{v}+\mathbf{u}$意为$T(\mathbf{v})+\mathbf{u}$，而非$T(\mathbf{v}+\mathbf{u})$。
+因为线性变换本质上就是乘法，因此常用记号$T\mathbf{v}$而不是$T(\mathbf{v})$表示，我们也会用前者。注意，代数运算的一般顺序仍然适用，也即，$T\mathbf{v}+\mathbf{u}$意为$T(\mathbf{v})+\mathbf{u}$，而非$T(\mathbf{v}+\mathbf{u})$。
 
 \begin{remark*}
-    在矩阵-向量乘法$A\mathbf{x}$中，矩阵$A$的列数必须与向量$\mathbf{x}$的长度相同，即$\mathbb{F}^n$中的向量只能被$m\times n$矩阵所乘。
+    在矩阵-向量乘法$A\mathbf{x}$中，矩阵$A$的列数必须与向量$\mathbf{x}$的元素个数相同，即$\mathbb{F}^n$中的向量只能被$m\times n$矩阵所乘。
 
     这是合理的，因为$m\times n$矩阵定义了$\mathbb{F}^n\to\mathbb{F}^m$的线性变换，所以向量$\mathbf{x}$必须属于$\mathbb{F}^n$。
 
@@ -457,7 +455,7 @@
         \item 将所有向量关于$x$-$y$平面反射；
         \item 将$x$-$y$平面旋转$30^\circ$，并保持$z$轴不变。
     \end{probenumerate}
-    \item 令$A$为线性变换。若$\mathbf{z}$是直线区间$[\mathbf{x},\mathbf{y}]$的中点，证明：$A\mathbf{z}$是区间$[A\mathbf{x},A\mathbf{y}]$的中点。{\bf 提示}：“$\mathbf{z}$是区间$[\mathbf{x},\mathbf{y}]$的中点”意味着什么？
+    \item 令$A$为线性变换。若$\mathbf{z}$是线段$[\mathbf{x},\mathbf{y}]$的中点，证明：$A\mathbf{z}$是线段$[A\mathbf{x},A\mathbf{y}]$的中点。{\bf 提示}：“$\mathbf{z}$是线段$[\mathbf{x},\mathbf{y}]$的中点”意味着什么？
     \item 复数集合$\mathbb{C}$可与向量空间$\mathbb{R}^2$自然对应——视任一$z=x+iy\in\mathbb{C}$为列向量$(x,y)^T\in\mathbb{R}^2$。
     \begin{probenumerate}
         \item 视$\mathbb{C}$为复向量空间，证明与$\alpha=a+ib\in\mathbb{C}$的乘法是$\mathbb{C}$上的线性变换。该变换的矩阵是什么？
@@ -466,7 +464,7 @@
         
         求出该实线性变换$T$的矩阵。
     \end{probenumerate}
-    \item 证明：$\mathbb{C}$（视为复向量空间）上的任意线性变换都是与$\alpha\in\mathbb{C}$的乘法。
+    \item 证明：$\mathbb{C}$（视为复向量空间）上的每个线性变换都可写成与$\alpha\in\mathbb{C}$的乘法。
 \end{problemset}
 
 \section{线性变换作为向量空间的元素}\label{sec:linear_transformations_as_vectors}
@@ -499,18 +497,18 @@
 因此，的确有$\alpha(T_{1}+T_{2})=\alpha T_{1}+\alpha T_{2}$。
 
 \begin{remark*}
-    适用于线性变换$T:\mathbb{F}^n\to \mathbb{F}^m$的线性运算（加法和标量乘法）与适用于其矩阵的运算相对应。因为我们知道$m\times n$矩阵所成的集合是向量空间，所以立刻可知$\mathcal{L}(\mathbb{F}^n, \mathbb{F}^m)$是向量空间。
+    线性变换$T:\mathbb{F}^n\to \mathbb{F}^m$的线性运算（加法和标量乘法）与其矩阵的线性运算相对应。因为我们知道$m\times n$矩阵所成的集合是向量空间，所以立刻可知$\mathcal{L}(\mathbb{F}^n, \mathbb{F}^m)$是向量空间。
 
-    上面我们演示了抽象的证明，原因之一是其适用于一般的空间（例如，不存在基的空间，这种情况我们无法利用坐标来处理），原因之二则是类似于此处抽象证明的推理过程会在许多场合被用到，因此理解它对于读者而言是有益的。
-
-    并且，随着读者愈来愈精通数学，他/她将发现此处的抽象推理其实非常简单——几乎是不假思索就能做出。
+    上面采用抽象证明有两个理由。第一，这种证明适用于一般的向量空间。例如，空间没有基时，我们无法借助坐标来论证。第二，许多地方都会用到类似的推理，读者理解了它，日后就能从中受益。
+    
+    随着数学经验的积累，读者会发现这种推理其实很简单，几乎可以不假思索地完成。
 \end{remark*}
 
 \section{线性变换的复合与矩阵乘法}
 
 \subsection{矩阵乘法的定义}
 
-在了解矩阵-向量乘法后，很容易猜出两矩阵乘积$AB$的一种自然的定义方式：将$B$的各列乘以$A$（用矩阵-向量乘法），再将所得各列向量组成矩阵。正式而言，
+在了解矩阵-向量乘法后，很容易猜出两矩阵乘积$AB$的一种自然的定义方式：以$A$左乘$B$的各列（用矩阵-向量乘法），再将所得各列向量组成矩阵。正式而言，
 \begin{center}
     \fbox{\parbox{0.85\linewidth}{若$B$的各列是$\mathbf{b}_{1},\mathbf{b}_{2},\ldots,\mathbf{b}_{r}$，那么$A\mathbf{b}_{1},A\mathbf{b}_{2},\ldots,A\mathbf{b}_{r}$是矩阵$AB$的各列。}}
 \end{center}
@@ -520,7 +518,7 @@
 \end{center}
 正式而言，若用$a_{j,k}$和$b_{j,k}$分别表示矩阵$A$和$B$的元素，则其可写为\[(AB)_{j,k}=\sum_{l}a_{j,l}b_{l,k}.\]
 
-我特地没说明矩阵$A$和$B$的大小，但是如果我们回想一下矩阵-向量乘法的“行乘以列”规则，我们就能看出，如果一个乘积是有定义的，那么$A$的行的长度应该等于$B$的列的长度。
+我特地没说明矩阵$A$和$B$的大小，但是如果我们回想一下矩阵-向量乘法的“行乘以列”规则，我们就能看出，如果一个乘积是有定义的，那么$A$的列数应该等于$B$的行数。
 
 换言之，乘积$AB$是有定义的，当且仅当$A$是$m\times n$矩阵且$B$是$n\times r$矩阵。
 
@@ -531,7 +529,7 @@
 回答是：定义如上的这种乘法，是从线性变换的复合中自然产生的。
 
 假设我们有两个线性变换$T_1:\mathbb{F}^n\to\mathbb{F}^m$和$T_2:\mathbb{F}^r\to\mathbb{F}^n$。定义线性变换$T_1,T_2$的复合$T=T_1\circ T_2$为\[T(\mathbf{x})=T_1(T_2(\mathbf{x}))\quad\forall \mathbf{x}\in\mathbb{F}^r.\]
-注意$T_{2}(\mathbf{x})\in\mathbb{F}^{n}$。由于$T_{1}:\mathbb{F}^{n}\to\mathbb{F}^{m}$，所以表达式$T_1(T_2(\mathbf{x}))$是定义完善的，且变换后的结果属于$\mathbb{F}^m$。因此$T:\mathbb{F}^{r}\to\mathbb{F}^{m}$。
+注意$T_{2}(\mathbf{x})\in\mathbb{F}^{n}$。由于$T_{1}:\mathbb{F}^{n}\to\mathbb{F}^{m}$，所以表达式$T_1(T_2(\mathbf{x}))$是有定义的，且变换后的结果属于$\mathbb{F}^m$。因此$T:\mathbb{F}^{r}\to\mathbb{F}^{m}$。
 
 容易证明，$T$是线性变换（留作习题），因此其由一$m\times r$矩阵所确定。如何在已知$T_1$和$T_2$的矩阵的情况下求出这个矩阵呢？
 
@@ -577,33 +575,33 @@
 
 矩阵乘法有许多性质，而这些性质我们在高中代数课就已熟悉：
 \begin{enumerate}
-    \item 结合律：$A(BC)=(AB)C$——前提是左侧或右侧的乘积都是定义完善的。从而我们就能（并且将会）把这种情况简记作$ABC$。
-    \item 分配律：$A(B+C)=AB+AC,(A+B)C=AC+BC$——前提是左侧或右侧的乘积都是定义完善的。
+    \item 结合律：$A(BC)=(AB)C$——前提是有一侧乘积是有定义的。从而我们就能（并且将会）把这种情况简记作$ABC$。
+    \item 分配律：$A(B+C)=AB+AC,(A+B)C=AC+BC$——前提是有一侧乘积是有定义的。
     \item 标量可以提出：$A(\alpha B)=(\alpha A)B=\alpha(AB)=\alpha AB$。
 \end{enumerate}
 这些性质很容易证明。你应该证明线性变换的对应性质——由定义即很容易得到，然后再由线性变换的这些性质推出矩阵乘法的对应性质。
 
 此处新出现的难点是，交换律不成立：
-\begin{quote}
+\begin{center}
     矩阵乘法是不可交换的，即一般来说$AB\ne BA$。
-\end{quote}
-容易看出，期望矩阵乘法的交换律成立是不合理的。的确如此：令$A$和$B$分别为$m\times n$和$n\times r$矩阵。那么乘积$AB$是定义完善的，但若$m\ne r$则$BA$是未定义的。
+\end{center}
+容易看出，期望矩阵乘法的交换律成立是不合理的。的确如此：令$A$和$B$分别为$m\times n$和$n\times r$矩阵。那么乘积$AB$是有定义的，但若$m\ne r$则$BA$是未定义的。
 
 即便两个乘积都有定义，比如说$A$和$B$都是$n\times n$方阵的情况，乘法仍然不是可交换的。如果我们随机选择矩阵$A$和$B$，那么大概率$AB\ne BA$，运气很好的时候才会恰巧得到$AB=BA$的结果。
 
 \subsection{转置矩阵与乘法}
 
 简单分析“行乘以列”规则可得\[(AB)^{T}=B^{T}A^{T},\]
-即，当对乘积取转置时，需更改各乘积项的顺序。\footnote{原书中本节的大多数内容在 \ref{subsec:matrix_notation} 节中已经陈述过了，此处将重复的部分略去。——译者注}
+即，当对乘积取转置时，先将各因子分别转置，再按相反次序相乘。\footnote{原书中本节的大多数内容在 \ref{subsec:matrix_notation} 节中已经陈述过了，此处将重复的部分略去。——译者注}
 
 \subsection{迹与矩阵乘法}
 
 对于方阵（$n\times n$矩阵）$A=(a_{j,k})$，其迹（记为$\tr A$）是对角元之和：\index{迹（trace）}
 \[\operatorname{trace}A=\sum_{k=1}^{n}a_{k,k}.\]
 \begin{theorem}\label{thm:trace_commute}
-    令$A$和$B$分别为$m\times n$和$n\times m$矩阵（则乘积$AB$和$BA$都是定义完善的）。那么\[\tr (AB)=\tr(BA)\]
+    令$A$和$B$分别为$m\times n$和$n\times m$矩阵（则乘积$AB$和$BA$都是有定义的）。那么\[\tr (AB)=\tr(BA)\]
 \end{theorem}
-此定理的证明留作习题（见下习题 \ref{ex:1_5_6}）。其实，这个定理有两种证法。第一种方法是计算$AB$与$BA$的对角元并比较两者的和。这种方法对于操作嵌套的求和有较高的要求。
+此定理的证明留作习题（见下习题 \ref{ex:1_5_6}）。其实，这个定理有两种证法。第一种方法是计算$AB$与$BA$的对角元并比较两者的和。采用这种方法，需要掌握一些运用求和符号$\sum$的技巧。
 
 如果你不擅长代数运算，还可用另一种方法。我们可以考虑两个从$M_{n\times m}$到$\mathbb{F}=\mathbb{F}^1$的线性变换$T$和$T_1$，定义为：\[T(X)=\mathrm{trace}(AX),\quad T_{1}(X)=\mathrm{trace}(XA)\]
 只需证明$T=T_1$即可得证——代入$X=B$可得到原定理。
@@ -661,7 +659,7 @@
 \end{theorem}
 
 \begin{corollary*}
-    线性变换$A:V\to W$是可逆的，当且仅当存在唯一的线性变换（记为$A^{-1}$），$A^{-1}:W\to V$使得
+    线性变换$A:V\to W$是可逆的，当且仅当存在唯一的线性变换$A^{-1}:W\to V$使得
     \begin{equation}\label{eq:a_inv}
         A^{-1}A=I_V,\quad AA^{-1}=I_W.
     \end{equation}
@@ -742,7 +740,7 @@
 
 若存在同构$A:V\to W$，则称两个向量空间$V$和$W$是{\bf 同构的}（记作$V\cong W$）。
 
-同构的向量空间可视作同一向量空间的不同表达，意即涉及向量空间运算的所有性质和推导在同构下都是保持不变的。
+同构的向量空间可视作同一向量空间的不同表达，意即涉及向量空间运算的所有性质和构造在同构下都是保持不变的。
 
 以下定理形象展示了这一说法。
 
@@ -819,7 +817,7 @@
     \item 列向量$(1,2,3)^T$是右可逆的吗？论证之。
     \item 找出两个矩阵$A$和$B$，满足$AB$是可逆的，但$A$和$B$不是。{\bf 提示}：方阵$A$和$B$并不能用于举例。{\bf 注}：在$AB$是$1\times 1$矩阵（标量）时，很容易构造$A$和$B$。但你能否对于$AB$为$2\times 2$矩阵的情况进行构造？$3\times 3$和$n\times n$呢？
     \item 设乘积$AB$可逆。证明：$A$是右可逆的且$B$是左可逆的。{\bf 提示}：写出右逆和左逆的表达式。
-    \item 设$A$和$AB$都可逆（假设乘积$AB$是定义完善的）。证明：$B$是可逆的。
+    \item 设$A$和$AB$都可逆（假设乘积$AB$是有定义的）。证明：$B$是可逆的。
     \item 设$A$是$n\times n$矩阵。证明：若$A^2=\mathbf{0}$，那么$A$不可逆。
     \item 设$AB=\mathbf{0}$对某非零矩阵$B$成立。$A$可能是可逆的吗？论证之。
     \item 写出$\mathbb{F}^5$上线性变换$T_1$和$T_2$的矩阵。这两个变换的定义是：$T_1$将向量$\mathbf{x}$的坐标$x_2$和$x_4$互换，而$T_2$将$x_4$的$a$倍加到$x_2$且不改变其他坐标，即
@@ -827,7 +825,7 @@
     此处$a$为某固定的数。
 
     证明：$T_1$和$T_2$是可逆变换，并写出它们的逆的矩阵。{\bf 提示}：比起猜想（或计算）$T_1,T_2$这两个矩阵的逆，先描述出逆变换再求出逆变换的矩阵可能更为容易。
-    \item 求出$\mathbb{R}^3$上绕向量$(1,2,3)^T$旋转$\alpha$角度这一变换的矩阵。我们假设从向量的尾端看向原点时，所做的旋转为逆时针方向。
+    \item 求出$\mathbb{R}^3$上绕向量$(1,2,3)^T$旋转$\alpha$角度这一变换的矩阵。我们假设从向量的终端看向原点时，所做的旋转为逆时针方向。
     
     你可以将答案写成若干矩阵相乘的形式，而不需要计算所有的乘法。
     \item 给出满足下面条件的矩阵（比如$2\times 2$矩阵）的例子：
@@ -844,7 +842,7 @@
 向量空间$V$的{\bf 子空间}是$V$的非空子集$V_0\subset V$，它对于向量加法和标量乘法都是封闭的，也即：\index{子空间（subspace）}
 \begin{enumerate}
     \item 若$\mathbf{v}\in V_0$，那么对于所有标量$\alpha$都有$\alpha \mathbf{v}\in V_0$；
-    \item 对于任意$\mathbf{u},\mathbf{v}\in V_0$，都有求和结果$\mathbf{u}+\mathbf{v}\in V_0$；
+    \item 对于任意$\mathbf{u},\mathbf{v}\in V_0$，都有$\mathbf{u}+\mathbf{v}\in V_0$；
 \end{enumerate}
 
 同样，这两个条件可替换成下面这一个：
@@ -852,7 +850,7 @@
     对于所有标量$\alpha,\beta$和所有$\mathbf{u},\mathbf{v}\in V_0$，都有$\alpha\mathbf{u}+\beta\mathbf{v}\in V_0$。
 \end{center}
 
-注意，具有继承自$V$的运算（向量加法和标量乘法）的子空间$V_0\subset V$是向量空间。的确如此：由于$V$非空，它至少包含一个向量$\mathbf{v}$，又因为$\mathbf{0}=0\mathbf{v}$，上述条件1表明零向量$\mathbf{0}$属于$V$。并且对于任意$\mathbf{v}\in V$，其加法逆元$-\mathbf{v}$由$-\mathbf{v}=(-1)\mathbf{v}$给出，所以同样由性质1可得$-\mathbf{v}\in V$。向量空间的其余公理也都成立，因为所有运算都继承自$V$。唯一可能出问题的一点，就是运算的结果可能不属于$V_0$。但是子空间的定义规避了这种情况！
+注意，具有继承自$V$的运算（向量加法和标量乘法）的子空间$V_0\subset V$是向量空间。的确如此：由于$V_0$非空，它至少包含一个向量$\mathbf{v}$，又因为$\mathbf{0}=0\mathbf{v}$，上述条件1表明零向量$\mathbf{0}$属于$V_0$。并且对于任意$\mathbf{v}\in V_0$，其加法逆元$-\mathbf{v}$由$-\mathbf{v}=(-1)\mathbf{v}$给出，所以同样由性质1可得$-\mathbf{v}\in V_0$。向量空间的其余公理也都成立，因为所有运算都继承自$V$。唯一可能出问题的一点，就是运算的结果可能不属于$V_0$。但是子空间的定义规避了这种情况！
 
 现在我们考虑一些例子：
 \begin{enumerate}
@@ -867,7 +865,7 @@
 
 最后一个例子是：
 \begin{enumerate}[start=4]
-    \item 给定向量组$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}\in V$，其{\bf 线性张成空间}（有时可简称为{\bf 张成空间}）$\mathcal{L}\{\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}\}$是可被表示为$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}$的线性组合$\mathbf{v}=\alpha_{1}\mathbf{v}_{1}+\alpha_{2}\mathbf{v}_{2}+\ldots+\alpha_{r}\mathbf{v}_{r}$的所有向量$\mathbf{v}\in V$所构成的集合。除$\mathcal{L}\{\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}\}$外，也用记号$\operatorname{span}\{\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}\}$来表示。
+    \item 给定向量组$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}\in V$，它们的所有线性组合$\mathbf{v}=\alpha_{1}\mathbf{v}_{1}+\alpha_{2}\mathbf{v}_{2}+\ldots+\alpha_{r}\mathbf{v}_{r}$构成的集合称为这组向量的{\bf 线性张成空间}（简称为{\bf 张成空间}）$\mathcal{L}\{\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}\}$，也记作$\operatorname{span}\{\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}\}$。
 \end{enumerate}
 容易检验，这些例子中的向量空间的确是子空间——留给读者作为习题。其中有些结论会在后文得到证明。
 
@@ -876,7 +874,7 @@
     \item 令$V$是向量空间。对于$X,Y\subset V$，$X+Y$是所有可被表示为$\mathbf{v}=\mathbf{x}+\mathbf{y},\mathbf{x}\in X,\mathbf{y}\in Y$的向量$\mathbf{v}$所构成的集合。证明若$X$和$Y$是$V$的{\bf 子空间}，那么$X+Y$也是$V$的子空间。
     \item 令$X$是向量空间$V$的子空间，并令$\mathbf{v}\in V,\mathbf{v}\notin X$。证明：若$\mathbf{x}\in X$则$\mathbf{x}+\mathbf{v}\not\in X$。
     \item 令$X$和$Y$是向量空间$V$的子空间。利用上一题的结论证明：$X\cup Y$是子空间，当且仅当$X\subset Y$或$Y\subset X$。
-    \item 由$4\times 4$矩阵所构成的空间的所有子空间里，包含所有上三角矩阵（对于所有$j>k$有$a_{j,k}=0$）的最小子空间是什么？包含所有对称矩阵（$A^T=A$）的最小子空间是什么？这两个子空间所共同包含的最大子空间是什么？\index{矩阵（matrix）!上三角$\sim$（upper triangular）}
+    \item 由$4\times 4$矩阵所构成的空间中，设所有上三角矩阵（对于所有$j>k$有$a_{j,k}=0$）所成子空间为$U$，所有对称矩阵（$A^T=A$）所成子空间为$S$。则包含$U$与$S$的最小子空间是什么？$U$与$S$所共同包含的最大子空间是什么？\index{矩阵（matrix）!上三角$\sim$（upper triangular）}
 \end{problemset}
 
 \section{在计算机图形学中的应用}
@@ -888,11 +886,11 @@
 计算机显示屏可建模为$x$-$y$平面（更准确地说，其中的一个矩形）。显示屏上出现的任意图形都可用一系列{\bf 像素}来表示，而每个像素都被赋予了特定的颜色。每个像素的位置都由列号和行号所确定，二者充当了平面上$x$和$y$坐标的角色。因此，用带$x$-$y$坐标的平面中的矩形来表示计算机屏幕是很合适的——而一个图形只不过是一系列点。
 
 \begin{remark*}
-    图形分为两类：位图（会给出每个像素的信息）和矢量图（只给出{\bf 关键点}的信息，而绘图引擎将这些点连接起来以重构出完整图形）。位图的一个典例是数字相片：其中每个像素都会被描述。位图可能包含大量的点，因此对于位图进行运算需要大量的算力。用位图处理程序（比如Adobe Photoshop）编辑过数字相片的人都知道程序的运行需要很强大的计算机，而且即便用了很现代也很强大的计算机，运算还是需要花费一定的时间。
+    图形分为两类：位图（会给出每个像素的信息）和矢量图（只给出{\bf 关键点}的信息，而绘图引擎将这些点连接起来以重构出完整图形）。位图的一个典例是数字相片：其中每个像素都会被描述。位图可能包含大量的点，因此对于位图进行运算需要大量的算力。用位图处理程序（比如Adobe Photoshop）编辑过数字相片的人都知道这项工作对计算机的性能要求很高，而且即便用了性能强劲的现代计算机，处理起来也可能要花些时间。
 
-    这就是计算机屏幕上的图形中矢量图占大多数的原因：计算机只需要存储关键点。例如，为了描绘一个多边形，只需要给出其顶点的坐标，以及顶点之间的连接关系。当然，计算机屏幕上并非所有图形都可被表示为多边形，有些图形（例如字母）具有弯曲而光滑的边界。不过，绘制经过一系列点的光滑曲线已有成熟的方法（例如贝塞尔曲线），这些方法被用于PostScript与Adobe PDF（以及许多其他格式的文件）中。
+    这就是计算机屏幕上的图形多为矢量图的原因：计算机只需要存储关键点。例如，为了描绘一个多边形，只需要给出其顶点的坐标，以及顶点之间的连接关系。当然，计算机屏幕上并非所有图形都可被表示为多边形，有些图形（例如字母）具有弯曲而光滑的边界。不过，绘制经过一系列点的光滑曲线已有成熟的方法（例如贝塞尔样条曲线），这些方法被用于PostScript与Adobe PDF（以及许多其他格式的文件）中。
 
-    无论如何，这是（与本书内容迥异的）其他书籍所涉及的主题，此处我们不做讨论。对我们来说，图形就是一系列的点（无论是线框模型\footnote{就是上面所说的用“关键点”和“连接关系”来描述图形的方法。——译者注}还是位图），并且我们将要展示可以对这样的对象进行何种运算。
+    不过，那又是另一本书的话题了，我们就不在这里展开了。对我们来说，无论是线框模型\footnote{就是上面所说的用“关键点”和“连接关系”来描述图形的方法。——译者注}还是位图，我们都把图形看作一系列点。下面来看看怎样对这样的图形做变换。
 \end{remark*}
 
 最简单的变换是平移，其中每个点（向量）$\mathbf{v}$的平移量为$\mathbf{a}$，也即向量$\mathbf{v}$会被$\mathbf{v}+\mathbf{a}$所取代（用$\mathbf{v}\mapsto\mathbf{v}+\mathbf{a}$这个记法来表示）。向量加法很适于计算机运算，因此平移是很容易实现的。
@@ -919,11 +917,11 @@
 \[\begin{pNiceMatrix}[margin]1&0&0\\0&1&0\\0&0&-1\end{pNiceMatrix},\quad\begin{pNiceMatrix}[margin]a&0&0\\0&b&0\\0&0&c\end{pNiceMatrix},\quad\begin{pNiceMatrix}[margin]\cos\gamma&-\sin\gamma&0\\\sin\gamma&\cos\gamma&0\\0&0&1\end{pNiceMatrix}\]
 就分别表示关于$x$-$y$平面的反射、缩放和绕$z$轴的旋转。
 
-注意，上述旋转实际上是$2$维旋转——它并不改变$z$坐标。类似地，也可写出另外两种{\bf 基本旋转}——绕$x$轴和$y$轴的旋转——的矩阵。后面会证明，绕任意轴的旋转都可表示为一系列基本旋转的复合。
+注意，上述旋转实际上是$2$维旋转——它并不改变$z$坐标。类似地，也可写出另外两种{\bf 初等旋转}——绕$x$轴和$y$轴的旋转——的矩阵。后面会证明，绕任意轴的旋转都可表示为一系列初等旋转的复合。
 
 这样，我们就知道如何对$3$维图形进行运算了。下面讨论如何将它在$2$维平面上显示出来。最简单的方法就是将其投影到一个平面上，例如$x$-$y$平面。为进行这一投影，只需将$z$坐标置$0$。该{\bf 投影}的矩阵是\[\begin{pNiceMatrix}[margin]1&0&0\\0&1&0\\0&0&0\end{pNiceMatrix}.\]
 
-此种方法常用于技术示意图中。将一个物体旋转再投影，就等价于从不同的视点观察它。然而，这种方法并不能给出非常逼真的图形，因为它没有考虑视角——即“近大远小”的规律。
+此种方法常用于技术示意图中。将一个物体旋转再投影，就等价于从不同的视点观察它。然而，这种方法画出的图不够逼真，因为它没有考虑“近大远小”的透视效果。
 
 为了得到更为逼真的图像，需要使用所谓{\bf 透视投影}。为确定透视投影，我们需要选择一个点（投影中心，或称焦点）以及需要投射到的平面。那么$\mathbb{R}^3$中的每个点都会被投影到该平面中的一个像点上，且满足原来的点、像点和{\bf 投影中心}处于同一直线上——见图 \ref{fig_2}。\index{投影（projection）!透视$\sim$（perspective）}
 
@@ -969,10 +967,10 @@
     \item 证明：旋转$\gamma$可表示为以下这两个“剪切与缩放”变换的复合：
     \[T_1=\begin{pNiceMatrix}[margin]1&0\\\sin\gamma&\cos\gamma\end{pNiceMatrix},\quad T_2=\begin{pNiceMatrix}[margin]\sec\gamma&-\tan\gamma\\0&1\end{pNiceMatrix}.\]
     两变换的顺序应该是什么样？
-    \item 将$2$维向量乘以任意$2\times 2$矩阵通常需要做$4$次乘法。
+    \item 用任意$2\times 2$矩阵左乘$2$维向量通常需要做$4$次乘法。
     
-    假设$2\times 1000$矩阵$D$包含$\mathbb{R}^2$中的$1000$个点。利用两个任意的$2\times 2$矩阵$A$和$B$来变换这些点，需要做多少次乘法？请比较两种可能的算法，$A(BD)$和$(AB)D$。
-    \item 写出表征投影中心为$(d_1,d_2,d_3)^T$、投影平面为$x$-$y$平面的透视投影的矩阵。
+    假设$2\times 1000$矩阵$D$各列分别是$\mathbb{R}^2$中的$1000$个点的坐标。利用两个任意的$2\times 2$矩阵$A$和$B$来变换这些点，需要做多少次乘法？请比较两种可能的算法，$A(BD)$和$(AB)D$。
+    \item 写出一个$4\times 4$矩阵，表示投影中心为$(d_1,d_2,d_3)^T$、投影平面为$x$-$y$平面的透视投影。
     \item $\mathbb{R}^3$上的变换$T$将向量绕$x$-$y$平面中的直线$y=x+3$旋转$\gamma$。写出对应于该变换的$4\times 4$矩阵。
     
     你可将答案保留为若干矩阵相乘的形式。
