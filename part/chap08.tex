@@ -2,39 +2,37 @@
 
 \chapter{对偶空间和张量}\label{chap:DualandTensor}
 
-\textcolor{magenta}{$\clubsuit$ 本章尚未完稿。}
-
 本章中的所有向量空间均为有限维的。
 
 \section{对偶空间}
 
-\subsection{线性泛函和对偶空间、对偶空间中的坐标变换}
+\subsection{线性泛函和对偶空间、对偶空间中的坐标变换}\label{sec:linear_functionals_dual}
 
 \begin{definition}
-    （域 $\mathbb{F}$ 上的）向量空间 $V$ 上的线性泛函即线性变换 $L:V\to\mathbb{F}$。
+    设 $V$ 是域 $\mathbb{F}$ 上的向量空间。线性变换 $L:V\to\mathbb{F}$ 称为 $V$ 上的线性泛函。
 \end{definition}
 
 这类特殊的线性变换非常重要，值得单独命名。%原文漏了个is
 
-如果将向量视为某种物理对象，例如力或速度，那么就可以将线性泛函视为一种（线性的）测量，其给出某个标量值作为结果，比如给定方向上的力或速度。%some a scalar quantity, emmm
+如果把向量看作力、速度之类的物理量，就可以把线性泛函看作一种（线性）测量，其测量结果是一个标量，例如力或速度在给定方向上的分量。%some a scalar quantity, emmm
 
 \begin{definition}
-    有限维\footnote{我们在这里只考虑有限维向量空间，是因为在无限维情形下，对偶空间仅由所谓的{\bf 有界}线性泛函构成，而不是任意线性泛函。这里不给出精确定义，只需指出：当定义域和目标空间均为有限维时，所有线性变换都是有界的，因此无需再特别写出{\bf 有界}二字。}向量空间 $V$ 上所有线性泛函所成的集合称为 $V$ 的{\bf 对偶空间}，通常记作 $V^\prime$ 或 $V^*$。
+    有限维\footnote{我们在这里只考虑有限维向量空间，是因为在无限维情形下，对偶空间仅由所谓的{\bf 有界}线性泛函构成，而不是任意线性泛函。这里不给出精确定义，只需指出：当定义域和目标空间均为有限维时，所有线性变换都是有界的，因此无需再特别写出{\bf 有界}二字。}向量空间 $V$ 上所有线性泛函构成的集合称为 $V$ 的{\bf 对偶空间}，通常记作 $V^\prime$ 或 $V^*$。
 \end{definition}
 
 正如先前在第~\ref{chap:BasicNotion}~章第~\ref{sec:linear_transformations_as_vectors}~节中讨论过的，从 $V$ 到 $W$ 的所有线性变换所成的集合 $\mathcal{L}(V,W)$ 是一个向量空间（加法和标量乘法均按自然方式定义）。因此，对偶空间 $V^\prime = \mathcal{L}(V, \mathbb{F})$ 也是向量空间。
 
 让我们考虑一个例子。若 $V$为$\mathbb{R}^n$，那么它的对偶是什么？我们知道，线性变换 $T:\mathbb{R}^n\to\mathbb{R}^m$ 可以由一个 $m\times n$ 矩阵表示，因此 $\mathbb{R}^n$ 上的线性泛函，也就是线性变换 $L:\mathbb{R}^n\to\mathbb{R}$，由一个 $1\times n$ 的行矩阵给出，记作 $[L]$。所有这样的行矩阵所成的空间与 $\mathbb{R}^n$ 同构，同构可由转置 $[L]\to [L]^T$ 给出。
 
-于是，$\mathbb{R}^n$ 的对偶是其自身。
+于是，$\mathbb{R}^n$ 的对偶便可看作$\mathbb{R}^n$自身。
 这对于 $\mathbb{C}^n$ 也同样成立，当然，对于 $\mathbb{F}^n$ 都是如此（其中 $\mathbb{F}$ 是任意域）。
 由于域 $\mathbb{F}$（这里我们主要关注 $\mathbb{F} = \mathbb{R}$ 或 $\mathbb{F} = \mathbb{C}$ 的情形）上的 $n$ 维空间 $V$ 与 $\mathbb{F}^n$ 同构，并且 $\mathbb{F}^n$ 的对偶也与 $\mathbb{F}^n$ 同构，因此 $V^\prime$ 与 $V$ 同构。
 
 这样一来，对偶空间的定义开始显得有点多余，因为它仿佛没有带来什么新对象。
 
-然而事实并非如此！仔细观察便会发现，对偶空间确实是新的对象。为了看出这一点，让我们分析矩阵 $[L]$ 的元素（也可以把它们称为 $L$ 的坐标\footnote{$L$本身是对偶空间$V$中的元素，即也是向量，因此适用“向量的坐标”的说法。不过这里是将其作为线性变换来看，给出的是其矩阵表示，后文会说明，这个矩阵表示恰好就是其关于对偶基的坐标。——译者注}）在改变 $V$ 的基时怎样变化。
+然而事实并非如此！仔细观察便会发现，对偶空间确实是新的对象。为了看出这一点，让我们分析矩阵 $[L]$ 的元素（也可以把它们称为 $L$ 的坐标\footnote{$L$本身是对偶空间$V'$中的元素，即也是向量，因此适用“向量的坐标”的说法。不过这里是将其作为线性变换来看，给出的是其矩阵表示，后文会说明，这个矩阵表示恰好就是其关于对偶基的坐标。——译者注}）在改变 $V$ 的基时怎样变化。
 
-\subsubsection{坐标变换公式}
+\subsubsection{坐标变换公式}\label{sec:dual_coordinate_formula}
 
 令
 \[
@@ -75,9 +73,9 @@ $[L]_{\mathcal{A}}^T$ 满足
 因此，虽然 $V^\prime$ 与 $V$ 同构，但它们确实是不同的对象：区别就在于改变 $V$ 的基时，$V$ 与 $V^\prime$ 中的坐标按不同规则变化。
 
 \begin{remark*}
-    有人可能会问：为什么不能在 $X$ 中选取一个基，而在对偶空间 $X^\prime$ 中选取某个完全无关的基？这样做当然可以，不过试想，如果已知 $\mathbf{x}$ 在某个基下的坐标，而 $L$ 的坐标却是在某个毫无关联的基中给出的，那么计算 $L(\mathbf{x})$ 就会相当麻烦。
+    有人可能会问：为什么不能在 $X$ 中选取一个基，而在对偶空间 $X^\prime$ 中选取某个完全无关的基？这样做当然可以，不过试想，如果已知 $\mathbf{x}$ 在某个基下的坐标，而 $L$ 的坐标却是在某个毫无关联的基下给出的，那么要怎样计算 $L(\mathbf{x})$ 呢？
 
-    因而，如果我们希望在已知 $\mathbf{x}$ 在某基下坐标的情况下，仍可按标准矩阵代数的规则计算 $L(\mathbf{x})$，即用一行（泛函的矩阵表示）乘以一列（向量的矩阵表示），那么就别无选择：线性泛函 $L$ 的“坐标”应当就是它在同一基下的矩阵元素。
+    因而，已知 $\mathbf{x}$ 在某基下坐标，若仍想按标准矩阵代数的规则计算 $L(\mathbf{x})$，即用一行（泛函的矩阵表示）乘以一列（向量的矩阵表示），就别无选择：线性泛函 $L$ 的“坐标”应当就是它在同一基下的矩阵元素。
 
     正如下文~\ref{sec:dual_basis}~节将说明的，这些矩阵元素（或称“坐标”）确实是某个基——所谓{\bf 对偶基}——下的坐标。
 \end{remark*}
@@ -102,10 +100,10 @@ $[L]_{\mathcal{A}}^T$ 满足
     则 \[L_k[\mathbf{v}]_{\mathcal{B}}=0\] 意味着 $[\mathbf{v}]_{\mathcal{B}}$ 的第 $k$ 个坐标为 $0$。对所有 $k$ 应用这一结论即可得到 $[\mathbf{v}]_{\mathcal{B}}=\mathbf{0}$，故 $\mathbf{v}=\mathbf{0}$。
 \end{proof}
 
-\subsection{二次对偶}
+\subsection{二次对偶}\label{sec:second_dual}
 
 上面讨论过，$V^\prime$ 本身也是向量空间，因此我们可以继续考虑它的对偶 $V^{\prime\prime}=(V^\prime)^\prime$。
-看起来还可以继续考虑 $V^{\prime\prime}$的对偶 $V^{\prime\prime\prime}$，如此反复下去。不过，$V^{\prime\prime}$之后的讨论就没什么意思了，因为
+看起来还可以继续考虑 $V^{\prime\prime}$的对偶 $V^{\prime\prime\prime}$，如此反复下去。不过，取到$V^{\prime\prime}$就可以打住了，因为
 \begin{center}
     \fbox{\parbox{0.85\linewidth}{
     二次对偶 $V^{\prime\prime}$ 与 $V$ {\bf 典范地}（也就是以一种自然的方式）同构。
@@ -128,7 +126,7 @@ $[L]_{\mathcal{A}}^T$ 满足
 又因为$\dim V^{\prime\prime}=\dim V^\prime=\dim V$，
 所以 $\ker T=\{\mathbf{0}\}$ 蕴含 $T$ 可逆，即 $T$ 是一个同构。
 
-这个同构非常自然，至少对数学家而言是这样。尤其是，它的定义完全没有使用任何基，因此不依赖于基的选择。于是我们非正式地说 $V^{\prime\prime}$ 与 $V$ 典范同构；严格地说，（我们认为自然且规范的）上述映射 $T$ 是从 $V$ 到 $V^{\prime\prime}$ 的同构。
+这个同构非常自然，至少对数学家而言是这样。尤其是，它的定义完全没有使用任何基，因此不依赖于基的选择。于是不严格地说，$V^{\prime\prime}$ 与 $V$ 典范同构；严格地说，上述映射 $T$ 是从 $V$ 到 $V^{\prime\prime}$ 的同构——我们认为这个映射既自然又典范。
 
 \subsection{对偶基，亦即双正交基}\label{sec:dual_basis}
 
@@ -139,7 +137,7 @@ $[L]_{\mathcal{A}}^T$ 满足
 \begin{equation}\label{eq:dual_basis_definition}
     \mathbf{b}_k^\prime(\mathbf{b}_j)=\delta_{k,j},
 \end{equation}
-其中 $\delta_{k,j}$ 是{\bf 克罗内克尔符号}：\index{克罗内克尔符号（Kroneker delta）}
+其中 $\delta_{k,j}$ 是{\bf 克罗内克尔符号}：\index{克罗内克尔符号（Kronecker delta）}
 \[
     \delta_{k,j}=
     \begin{cases}
@@ -181,7 +179,7 @@ $[L]_{\mathcal{A}}^T$ 满足
     =\sum_kL_k\mathbf{b}_k^\prime(\mathbf{b}_j)
     =L_j,
 \]
-所以该向量组线性无关。因此向量组$\mathbf{b}_1^\prime,\mathbf{b}_2^\prime,\ldots,\mathbf{b}_n^\prime$是对偶空间 $V^\prime$ 的基，且$[L]_\mathcal{B}$是$L$相应于这个基的坐标。
+由于 $j$ 是任取的，所有系数 $L_k$ 都为零，故这组向量线性无关。于是 $\mathbf{b}_1^\prime,\mathbf{b}_2^\prime,\ldots,\mathbf{b}_n^\prime$ 构成对偶空间 $V^\prime$ 的一个基，$[L]_{\mathcal{B}}$ 的各个元素正是 $L$ 在这个对偶基下的坐标。
 
 \begin{definition}\label{dual_basis_def}
     令 $\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_n$ 为 $V$ 的基。由式 \eqref{eq:dual_basis_definition}
@@ -231,7 +229,7 @@ $\mathbf{b}_1^\prime,\mathbf{b}_2^\prime,\ldots,\mathbf{b}_n^\prime$
 式~\eqref{eq:abstract_nonorthogonal_Fourier_decomposition}~称为 $\mathbf{v}$ 在基
 $\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_n$ 中的{\bf 抽象的非正交傅里叶分解}（的雏形）。这一名称的由来将在~\ref{sec:dual_and_orthonormal_basis}~节中说明。
 
-\begin{remark}
+\begin{remark}\label{rem:matrix_entries_dual_basis}
     令 $\mathcal{A}=\{\mathbf{a}_1,\mathbf{a}_2,\ldots,\mathbf{a}_n\}$ 和
     $\mathcal{B}=\{\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_m\}$ 分别为 $X$ 与 $Y$ 的基，并令
     $\mathcal{B}^\prime=\{\mathbf{b}_1^\prime,\mathbf{b}_2^\prime,\ldots,\mathbf{b}_m^\prime\}$ 为 $\mathcal{B}$ 的对偶基。
@@ -249,7 +247,7 @@ $\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_n$ 中的{\bf 抽象的非正交傅
 
 首先考虑一个平凡的例子。令 $V$ 为 $\mathbb{R}^n$（或 $\mathbb{C}^n$），并令 $\mathbf{e}_1, \mathbf{e}_2, \ldots, \mathbf{e}_n$ 为其中的标准基。对偶空间就会是 $n$ 维行向量所成的空间，其与 $\mathbb{R}^n$（或 $\mathbb{C}^n$）同构，且其中的标准基是 $\mathbf{e}_1, \mathbf{e}_2, \ldots, \mathbf{e}_n$ 的对偶。$\left( \mathbb{R}^n \right)^{\prime}$ 或者 $\left( \mathbb{C}^n \right)^{\prime}$ 中的标准基为 $\mathbf{e}^T_1, \mathbf{e}^T_2, \ldots, \mathbf{e}^T_n$，其由 $\mathbf{e}_1, \mathbf{e}_2, \ldots, \mathbf{e}_n$ 转置而来。
 
-\subsubsection{泰勒公式}
+\subsubsection{泰勒公式}\label{sec:ch8_taylor}
 
 下面这个例子要更有意思一些。令 $\mathbb{P}_n$ 为次数至多为 $n$ 的多项式所成的空间。我们知道，该空间中的标准基由幂函数$\left\{ \mathbf{e}_k \right\}^{n}_{k=0},\  \mathbf{e}_{k}(t) = t^k$ 形成。这个基的对偶是什么呢？%\mathbf{e}(t) = t^n -> \mathbf{e}_k(t) = t^k
 
@@ -259,7 +257,7 @@ $\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_n$ 中的{\bf 抽象的非正交傅
     :=\frac{1}{k!}\frac{\mathrm{d}^k}{\mathrm{d}t^k}p(t)\bigg|_{t=0}
     =\frac{1}{k!}p^{(k)}(0),
 \]
-其中我们采用通常的约定：$0!=1$ 且 $d^0f/\mathrm{d}t^0=f$。
+其中我们采用通常的约定：$0!=1$ 且 $\mathrm{d}^0f/\mathrm{d}t^0=f$。
 
 由于
 \[
@@ -284,7 +282,7 @@ $\{\mathbf{e}_k\}_{k=0}^n$ 的对偶基。
 可以把~\eqref{eq:Taylor_formula}~应用于多项式$p(\tau+a)$并令$\tau=t-a$得到，也可以直接考虑幂$(t-a)^k,k=0,1,\dots,n$
 并按与$t^k$相同的方法求出其对偶基。\footnote{注意，一般泰勒公式比这里的多项式恒等式包含更多内容：它还说明，一个 $n$ 次可微函数可在点 $a$ 附近由其泰勒多项式逼近；进一步，若函数有 $n+1$ 阶导数，还可以估计误差。这里的多项式公式可作为一般情形的动机与起点。}
 
-\subsubsection{拉格朗日插值}
+\subsubsection{拉格朗日插值}\label{sec:ch8_lagrange}
 
 下一个例子涉及所谓的拉格朗日插值公式。令$a_1,a_2,\ldots,a_{n+1}$
 为 $\mathbb{R}$ 或 $\mathbb{C}$ 中互不相同的点，令 $\mathbb{P}_n$ 为次数至多为 $n$ 的多项式构成的空间。定义泛函
@@ -307,21 +305,16 @@ $\mathbf{f}_1,\mathbf{f}_2,\ldots,\mathbf{f}_{n+1}$ 的确构成一个基。
          {\displaystyle\prod_{\substack{1\le j\le n+1\\j\ne k}}(a_k-a_j)},
     \qquad k=1,2,\ldots,n+1.
 \]
-显然，
-\[
-    p_k(a_k)=1,\qquad
-    p_k(a_j)=0\quad(j\ne k),
-\]
-所以 $p_1,p_2,\ldots,p_{n+1}$ 与 $\mathbf{f}_1,\mathbf{f}_2,\ldots,\mathbf{f}_{n+1}$ 对偶。
+显然，$p_k(a_k)=1$，$p_k(a_j)=0\,(j\ne k)$，所以 $p_1,p_2,\ldots,p_{n+1}$ 与 $\mathbf{f}_1,\mathbf{f}_2,\allowbreak\ldots,\mathbf{f}_{n+1}$ 对偶。
 
 这里有一个小细节：我们先前只对“基”定义了对偶向量组，而目前还没有证明这两组中的任何一组是基。不过，很容易直接看出
 $p_1,p_2,\ldots,p_{n+1}$ 线性无关（想一想为什么），而它恰好含有
 $n+1=\dim\mathbb{P}_n$ 个向量，所以是基。于是
 $\mathbf{f}_1,\mathbf{f}_2,\ldots,\mathbf{f}_{n+1}$ 也构成 $\mathbb{P}_n^\prime$ 的一个基。
 
-\begin{remark}
-    这里并不是碰巧运气好，而是一种普遍的情况。事实上，下面习题 \ref{ex:8_1_1} 表明：若一个向量组存在与之“对偶”的泛函组，则该向量组必定线性无关。因此，构造对偶向量组也是证明线性无关的一种方法；若构造如上面的例子一样容易的话，这种方法甚至非常方便。
-\end{remark}
+\begin{remark*}
+    这里并不是碰巧，而是反映了一种普遍规律。事实上，下面习题 \ref{ex:8_1_1} 表明：若一个向量组存在与之“对偶”的泛函组，则该向量组必定线性无关。因此，要证明向量组线性无关，可以试着构造它的对偶向量组。要是像上例那样容易构造，这个方法就很方便。
+\end{remark*}
 
 将式~\eqref{eq:abstract_nonorthogonal_Fourier_decomposition}~用于这个例子，就得到：满足
 \begin{equation}\label{eq:lagrange_conditions}
@@ -348,7 +341,7 @@ $\mathbf{f}_1,\mathbf{f}_2,\ldots,\mathbf{f}_{n+1}$ 也构成 $\mathbb{P}_n^\pri
         \item 证明 $\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_r$ 线性无关；
         \item 若 $\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_r$ 不是生成组，证明这样的“双正交”泛函组 $\mathbf{v}_1^\prime,\mathbf{v}_2^\prime,\ldots,\mathbf{v}_r^\prime$ 并不唯一。提示：最简单的方法大概是先把 $\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_r$ 补成一个基，见第 \ref{chap:LinearSystems} 章命题 \ref{prop:completion}。
     \end{probenumerate}
-    \item 给定互异的点 $a_1,a_2,\ldots,a_{n+1}$ 和任意（未必互异的）数值 $y_1,y_2,\ldots,y_{n+1}$，证明满足~\eqref{eq:lagrange_conditions}~的次数不超过 $n$ 的多项式 $p$ 是唯一的。试着只用线性代数的思想证明，而不要调用你关于多项式零点个数的已有知识。
+    \item 给定互异的点 $a_1,a_2,\ldots,a_{n+1}$ 和任意（未必互异的）数值 $y_1,y_2,\ldots,y_{n+1}$，证明满足~\eqref{eq:lagrange_conditions}~的次数不超过 $n$ 的多项式 $p$ 是唯一的。试着只用线性代数的思路来证明，不借助已经学过的关于多项式的结论。
 \end{problemset}
 
 \section{内积空间的对偶}
@@ -421,10 +414,10 @@ $\mathbf{f}_1,\mathbf{f}_2,\ldots,\mathbf{f}_{n+1}$ 也构成 $\mathbb{P}_n^\pri
     L_{\mathbf{y}}(\mathbf{v})
     :=(\mathbf{v},\mathbf{y}).
 \]
-很容易看出映射$\mathbf{y}\mapsto L_{\mathbf{y}}$
-从 $H$ 到其对偶 $H^\prime$ 是单射，而上述定理 \ref{thm:Riesz_representation} 说明它还是满射。因此我们很自然会想说：内积空间 $H$ 的对偶空间是 $H$ 自身（的典范同构，该典范同构由$\mathbf{y}\mapsto L_{\mathbf{y}}$给出）。
+很容易看出，映射 $\mathbf{y}\mapsto L_{\mathbf{y}}$ 是从 $H$ 到其对偶空间 $H^\prime$ 的单射，而定理~\ref{thm:Riesz_representation}~说明它还是满射。
+于是我们很自然地会想，$H$ 的对偶空间就是 $H$ 本身，或者说，二者通过映射 $\mathbf{y}\mapsto L_{\mathbf{y}}$ 典范同构。
 
-若 $H$ 是{\bf 实}内积空间，这句话确实没有问题。易知此时
+若 $H$ 是{\bf 实}内积空间，情况的确如此。易知此时
 $\mathbf{y}\mapsto L_{\mathbf{y}}$ 是{\bf 线性}映射，而且既单又满，因此是一个可逆线性变换——即{\bf 同构}。
 
 但若 $H$ 是复内积空间，就需要稍谨慎些了。事实上，将$\mathbf{y}\in H$映射到如定理 \ref{thm:Riesz_representation} 
@@ -466,7 +459,7 @@ $\mathbf{y}\mapsto L_{\mathbf{y}}$ 是{\bf 线性}映射，而且既单又满，
     \[
         (\mathbf{b}_j,\mathbf{b}_k^\prime)=\delta_{j,k}
     \]
-    （其中，$\delta_{j,k}$为克罗内克尔记号）唯一确定的向量组
+    （其中，$\delta_{j,k}$为克罗内克尔符号）唯一确定的向量组
     $\mathbf{b}_1^\prime,\mathbf{b}_2^\prime,\ldots,\mathbf{b}_n^\prime\in H$
     称为 $\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_n$ 的{\bf 双正交基}或{\bf 对偶基}。
 \end{definition}
@@ -491,7 +484,7 @@ $\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n$ 是规范正交基，上式又�
 \]
 这正是经典的（正交的）抽象傅里叶分解，见第~\ref{chap:InnerProduct}~章 \ref{subsec:orthogonal_orthonormal} 节式 \eqref{coeff_orthonormal}。
 
-\section{伴随（对偶）变换和转置、三探基本子空间}
+\section{伴随（对偶）变换和转置、三探基本子空间}\label{sec:dual_transformations}
 
 仿照内积空间中的写法（见定理 \ref{thm:Riesz_representation}），我们习惯把线性泛函 $L\in V^\prime$ 对向量 $\mathbf{v}\in V$ 的作用写成下面这样类似内积的形式
 \[
@@ -517,7 +510,7 @@ $\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n$ 是规范正交基，上式又�
 
 当然，从定义本身还看不出 $A^\prime$ 一定存在。下面将证明它不仅存在，而且唯一。
 
-\subsubsection{\texorpdfstring{变换$A:\mathbb{F}^n\to \mathbb{F}^m$}{F\^{}n到F\^{}m的变换A}的对偶}
+\subsubsection{\texorpdfstring{变换$A:\mathbb{F}^n\to \mathbb{F}^m$}{F\^{}n到F\^{}m的变换A}的对偶}\label{sec:dual_standard_spaces}
 
 先考虑 $X=\mathbb{F}^n$、$Y=\mathbb{F}^m$的情形（与通常一样，这里的 $\mathbb{F}$ 表示 $\mathbb{R}$ 或 $\mathbb{C}$，不过对于任意的域而言，这里的结论也是成立的）。
 
@@ -565,10 +558,1057 @@ $\mathbf{y}^\prime \in Y^\prime=(\mathbb{F}^m)^\prime$，
     }}
 \end{center}
 
+\subsubsection{抽象情形中的对偶变换}\label{sec:dual_abstract_spaces}
+
+现在考虑一般情形。事实上，我们无需做太多工作，因为一切都可以归结为 $\mathbb{F}^n$ 的情形。
+
+在 $X$ 中固定基 $\mathcal{A}=\{\mathbf{a}_1,\mathbf{a}_2,\ldots,\mathbf{a}_n\}$，在 $Y$ 中固定基 $\mathcal{B}=$\linebreak $\{\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_m\}$，并令 $\mathcal{A}^\prime=\{\mathbf{a}_1^\prime,\mathbf{a}_2^\prime,\ldots,\mathbf{a}_n^\prime\}$ 和 $\mathcal{B}^\prime=\{\mathbf{b}_1^\prime,\mathbf{b}_2^\prime,\ldots,\mathbf{b}_m^\prime\}$ 分别为它们在 $X^\prime$ 和 $Y^\prime$ 中的对偶基。对于来自某个空间或其对偶空间的向量 $\mathbf{v}$，我们仍用 $[\mathbf{v}]_{\mathcal{B}}$ 表示它在基 $\mathcal{B}$ 中的坐标所成的列向量。于是
+\[
+    \langle\mathbf{x},\mathbf{x}^\prime\rangle
+    =([ \mathbf{x}^\prime]_{\mathcal{A}^\prime})^T[\mathbf{x}]_{\mathcal{A}},
+    \qquad \forall\mathbf{x}\in X,\ \forall\mathbf{x}^\prime\in X^\prime,
+\]
+也就是说，对于$\mathbf{x}\in X$ 和 $\mathbf{x}^\prime\in X^\prime$，我们可以分别用它们在 $\mathcal{A}$ 和 $\mathcal{A}^\prime$ 中的坐标所成的列向量来表示，其处理方式与 $\mathbb{F}^n$ 的情形完全相同。$Y$ 的情形也一样。因此，对坐标列进行计算，再把结果转换回抽象情形，就可得到：一般情形下的对偶变换同样存在且唯一。
+
+此外，利用我们刚刚证明的结论——当 $A:\mathbb{F}^n\to\mathbb{F}^m$ 时，$A^\prime$ 的矩阵为 $A^T$——可得
+\begin{equation}
+    [A^\prime]_{\mathcal{A}^\prime,\mathcal{B}^\prime}
+    =([A]_{\mathcal{B},\mathcal{A}})^T.
+    \label{eq:dual_matrix_transpose}
+\end{equation}
+用文字叙述就是：
+\begin{center}
+    \fbox{\parbox{0.8\linewidth}{
+        对偶变换在对偶基下的矩阵，是原变换在原基下的矩阵的转置。
+    }}
+\end{center}
+
+\begin{remark}
+    注意，虽然我们使用基来构造对偶变换，但所得变换并不依赖于基的选择。
+\end{remark}
+
+\subsubsection{定义对偶变换的一种无坐标方式}\label{sec:dual_coordinate_free}
+
+现在介绍另一种更“高阶”的定义线性变换的对偶的方法。取 $\mathbf{x}\in X,\mathbf{y}^\prime\in Y^\prime$，暂时将$\mathbf{y}^\prime\in Y^\prime$视为固定，并把表达式 $\langle A\mathbf{x},\mathbf{y}^\prime\rangle=\mathbf{y}^\prime(A\mathbf{x})$ 看作关于 $\mathbf{x}\in X$ 的函数。容易看出，它是两个线性变换的复合（是哪两个？），所以是关于 $\mathbf{x}$ 的线性函数，也就是 $X$ 上的线性泛函，即 $X^\prime$ 中的一个元素。
+
+我们把这个线性泛函记作 $B(\mathbf{y}^\prime)$，以强调它依赖于 $\mathbf{y}^\prime$。由于每个 $\mathbf{y}^\prime\in Y^\prime$ 都可以这样处理，因此可以定义变换 $B:Y^\prime\to X^\prime$，使得
+\[
+    \langle A\mathbf{x},\mathbf{y}^\prime\rangle
+    =\langle\mathbf{x},B(\mathbf{y}^\prime)\rangle.
+\]
+
+下一步是证明 $B$ 是线性变换。由于 $B$ 是通过一种间接的方式定义的，我们无法直接从定义看出它是线性的。为证明这一点，取 $\mathbf{y}_1^\prime,\mathbf{y}_2^\prime\in Y^\prime$。对 $\mathbf{x}\in X$，有
+\begin{align*}
+    \langle\mathbf{x},B(\alpha\mathbf{y}_1^\prime+\beta\mathbf{y}_2^\prime)\rangle
+    &=\langle A\mathbf{x},\alpha\mathbf{y}_1^\prime+\beta\mathbf{y}_2^\prime\rangle
+    &&\text{由 $B$ 的定义}\\
+    &=\alpha\langle A\mathbf{x},\mathbf{y}_1^\prime\rangle
+      +\beta\langle A\mathbf{x},\mathbf{y}_2^\prime\rangle
+    &&\text{由线性}\\
+    &=\alpha\langle\mathbf{x},B(\mathbf{y}_1^\prime)\rangle
+      +\beta\langle\mathbf{x},B(\mathbf{y}_2^\prime)\rangle
+    &&\text{由 $B$ 的定义}\\
+    &=\langle\mathbf{x},
+      \alpha B(\mathbf{y}_1^\prime)+\beta B(\mathbf{y}_2^\prime)\rangle
+    &&\text{由线性}.
+\end{align*}
+由于这个等式对所有 $\mathbf{x}$ 都成立，我们得到 $B(\alpha\mathbf{y}_1^\prime+\beta\mathbf{y}_2^\prime)=\alpha B(\mathbf{y}_1^\prime)+\beta B(\mathbf{y}_2^\prime)$，即 $B$ 是线性变换。
+
+这种方法的主要优点是无需选基，所以可以用于无限维情形，事实上也确实有人这样做。不过，第~\ref{sec:dual_standard_spaces}~节和第~\ref{sec:dual_abstract_spaces}~节给出的证明提供了一种计算对偶变换的构造性方法，因此我们采用了前面的证明，而不是更一般的无坐标证明。
+
+\begin{remark}
+    注意，在内积空间中，也可以用上述无坐标方法定义线性变换的埃尔米特伴随。只需在上面的推理中再使用里斯表示定理（定理~\ref{thm:Riesz_representation}）即可。细节留作习题，见下面的习题~\ref{ex:8_3_2}。
+\end{remark}
+
 \subsection{零化子和基本子空间之间的关系}
 
-\section{向量空间与其对偶有什么差异？}
+\begin{definition}\label{def:annihilator}
+    令 $X$ 为一个向量空间，且 $E\subset X$。$E$ 的{\bf 零化子}记作 $E^\perp$，它由所有满足“对所有$\mathbf{x}\in E$均有$\langle \mathbf{x},\mathbf{x}^\prime\rangle=0$”的 $\mathbf{x}^\prime\in X^\prime$ 组成。
+
+    借助 $X^{\prime\prime}$ 与 $X$ 之间的典范同构（见第~\ref{sec:second_dual}~节），当 $E\subset X^\prime$ 时，我们把 $E$ 的零化子 $E^\perp$ 定义为所有满足“对所有 $\mathbf{x}^\prime\in E$ 均有 $\langle\mathbf{x},\mathbf{x}^\prime\rangle=0$”的向量 $\mathbf{x}\in X$ 所成的集合。
+\end{definition}
+
+\begin{remark}
+    严格来说，当 $E\subset X^\prime$ 时，$E^\perp$ 应定义为所有满足“对所有 $\mathbf{x}^\prime\in E$ 均有 $\langle\mathbf{x}^\prime,\mathbf{x}^{\prime\prime}\rangle=0$”的 $\mathbf{x}^{\prime\prime}\in X^{\prime\prime}$ 所成的集合。定义~\ref{def:annihilator}~后半部分的零化子也常记作 $E_\perp$。不过，由于 $X^{\prime\prime}$ 与 $X$ 自然同构，这两种情形实际上并无区别，因此本书统一记作 $E^\perp$。
+
+    在无限维情形中，区分 $E\subset X$ 与 $E\subset X^\prime$ 是有意义的，因为 $X^{\prime\prime}$ 未必与 $X$ 典范同构。满足 $X^{\prime\prime}$ 与 $X$ 典范同构的空间有一个专门名称，称为{\bf 自反空间}。
+\end{remark}
+
+\begin{proposition}\label{prop:double_annihilator}
+    令 $E$ 为 $X$ 的一个子空间，则 $(E^\perp)^\perp=E$。
+\end{proposition}
+
+这个命题看起来与第~\ref{chap:InnerProduct}~章的命题~\ref{prop:double_orthogonal_complement}~完全一样。不过，它的证明稍微复杂一些，因为第~\ref{chap:InnerProduct}~章习题~\ref{ex:5_3_12}~提示的证法依赖于内积空间的结构，用到了分解 $X=E\oplus E^\perp$。在这里，这种分解并不成立，例如 $E$ 与 $E^\perp$ 就属于不同的空间。
+
+\begin{proof}
+    令 $\mathbf{v}_1,\ldots,\mathbf{v}_r$ 为 $E$ 的一个基（回忆一下，本章中所有空间都假定为有限维），于是 $E=\operatorname{span}\{\mathbf{v}_1,\ldots,\mathbf{v}_r\}$。
+    根据第~\ref{chap:LinearSystems}~章的命题~\ref{prop:completion}，可以将这组向量扩充为 $X$ 的一个基，即可以找到向量 $\mathbf{v}_{r+1},\ldots,\mathbf{v}_n$，其中 $n=\dim X$，使得 $\mathbf{v}_1,\ldots,\mathbf{v}_n$ 是 $X$ 的一个基。
+
+    令 $\mathbf{v}_1^\prime,\ldots,\mathbf{v}_n^\prime$ 为 $\mathbf{v}_1,\ldots,\mathbf{v}_n$ 的对偶基。由下面的习题~\ref{ex:8_3_3}，$E^\perp=\operatorname{span}\{\mathbf{v}_{r+1}^\prime,\ldots,\mathbf{v}_n^\prime\}$。
+    再次应用同一道习题，就得到
+    \[
+        (E^\perp)^\perp
+        =\operatorname{span}\{\mathbf{v}_1,\ldots,\mathbf{v}_r\}
+        =E.
+    \]
+\end{proof}
+
+下面的定理与第~\ref{chap:InnerProduct}~章的定理~\ref{thm:geometric_relation_adjoint_fundamental}~类似。
+
+\begin{theorem}\label{thm:dual_fundamental_subspaces}
+    设 $X$ 和 $Y$ 是向量空间，$A:X\to Y$ 是线性变换。则
+    \begin{enumerate}[label=(\alph*),ref=(\alph*)]
+        \item \label{item:dual_ker_dual} $\operatorname{Ker}A^\prime=(\operatorname{Ran}A)^\perp$；
+        \item \label{item:dual_ker} $\operatorname{Ker}A=(\operatorname{Ran}A^\prime)^\perp$；
+        \item \label{item:dual_ran} $\operatorname{Ran}A=(\operatorname{Ker}A^\prime)^\perp$；
+        \item \label{item:dual_ran_dual} $\operatorname{Ran}A^\prime=(\operatorname{Ker}A)^\perp$。
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    首先注意，由于对任意子空间 $E$ 都有 $(E^\perp)^\perp=E$，所以 \ref{item:dual_ker_dual} 与 \ref{item:dual_ran} 等价。同理，\ref{item:dual_ker} 与 \ref{item:dual_ran_dual} 也等价。最后，\ref{item:dual_ker} 正是把 \ref{item:dual_ker_dual} 应用于对偶变换 $A^\prime$ 所得的结论；这里使用了平凡的事实 $(A^\prime)^\prime=A$，例如，这可以由转置矩阵的相应性质得到。
+
+    因此，为了证明定理，只需证明 \ref{item:dual_ker_dual}。
+
+    回忆一下，$A^\prime:Y^\prime\to X^\prime$。说 $\mathbf{y}^\prime$ 属于 $(\operatorname{Ran}A)^\perp$，就是说 $\mathbf{y}^\prime$ 将所有形如 $A\mathbf{x}$ 的向量都映为零，即
+    \[
+        \langle A\mathbf{x},\mathbf{y}^\prime\rangle=0
+        \qquad\forall\mathbf{x}\in X.
+    \]
+    由于 $\langle A\mathbf{x},\mathbf{y}^\prime\rangle=\langle\mathbf{x},A^\prime\mathbf{y}^\prime\rangle$，上式等价于
+    \[
+        \langle\mathbf{x},A^\prime\mathbf{y}^\prime\rangle=0
+        \qquad\forall\mathbf{x}\in X.
+    \]
+    但这意味着 $A^\prime\mathbf{y}^\prime=0$（即 $A^\prime\mathbf{y}^\prime$ 是零泛函）。
+
+    因此我们证明了 $\mathbf{y}^\prime\in(\operatorname{Ran}A)^\perp$ 当且仅当 $A^\prime\mathbf{y}^\prime=0$，也就是当且仅当 $\mathbf{y}^\prime\in\operatorname{Ker}A^\prime$。
+\end{proof}
+
+\begin{problemset}
+    \item \label{ex:8_3_1}证明：若线性变换 $T,T_1:X\to Y$ 满足
+    \[
+        \langle T\mathbf{x},\mathbf{y}^\prime\rangle
+        =\langle T_1\mathbf{x},\mathbf{y}^\prime\rangle
+    \]
+    对所有 $\mathbf{x}\in X$ 和 $\mathbf{y}^\prime\in Y^\prime$ 成立，则 $T=T_1$。证明这一点最简单的方法之一可能是使用引理~\ref{lem:uniqueness_of_functional}。
+
+    \item \label{ex:8_3_2}将里斯表示定理（定理~\ref{thm:Riesz_representation}）与上面第~\ref{sec:dual_coordinate_free}~节中的推理结合起来，在内积空间中不借助坐标定义线性变换的埃尔米特伴随。
+
+    \item \label{ex:8_3_3}本题给出命题~\ref{prop:double_annihilator}~的一种证法。
+    令 $\mathbf{v}_1,\ldots,\mathbf{v}_n$ 为 $X$ 的一个基，$\mathbf{v}_1^\prime,\ldots,\mathbf{v}_n^\prime$ 为其对偶基。令 $E:=\operatorname{span}\{\mathbf{v}_1,\ldots,\mathbf{v}_r\}$，$r<n$。
+    证明 $E^\perp=\operatorname{span}\{\mathbf{v}_{r+1}^\prime,\ldots,\mathbf{v}_n^\prime\}$。
+
+    \item 利用习题~\ref{ex:8_3_3}~证明：对任意子空间 $E\subset X$，
+    \[
+        \dim E+\dim E^\perp=\dim X.
+    \]
+\end{problemset}
+
+
+
+\section{向量空间与其对偶有什么区别？}
+
+我们知道，对偶空间 $X^\prime$ 与 $X$ 具有相同的维数，因此二者同构。所以人们可能会认为，向量空间与其对偶之间实际上没有区别。然而，正如我们在第~\ref{sec:linear_functionals_dual}~节中讨论过的，当改变空间 $X$ 中的基时，$X$ 与 $X^\prime$ 中的坐标按照不同的规则变化，见上面的公式~\eqref{eq:dual_change_coordinate}。
+
+另一方面，利用 $X$ 与 $X^{\prime\prime}$ 之间的自然同构，我们可以说 $X$ 是 $X^\prime$ 的对偶。从这个角度看，$X$ 与 $X^\prime$ 之间又没有区别：我们可以从 $X$ 出发，说 $X^\prime$ 是它的对偶；也可以反过来从 $X^\prime$ 出发。
+
+上面已经用过这一观点，例如在定理~\ref{thm:dual_fundamental_subspaces}~的证明中。
+
+还要注意，坐标变换公式~\eqref{eq:dual_change_coordinate}（以及其下方方框中的表述）与这一观点相符：若 $\widetilde{S}:=(S^{-1})^T$，则 $(\widetilde{S}^{-1})^T=S$，因此从 $X^\prime$ 的坐标变换公式出发，按照同一规则就能得到 $X$ 中的坐标变换公式！
+
+\subsection{\texorpdfstring{$X$ 与 $X^\prime$}{X与X的对偶}之间的同构}
+
+可以用无穷多种方式定义 $X$ 与 $X^\prime$ 之间的同构。
+
+若 $X=\mathbb{F}^n$，要把 $X$ 与 $X^\prime$ 等同起来，最自然的做法是让 $\mathbb{F}^n$ 与 $(\mathbb{F}^n)^\prime$ 的标准基向量按顺序一一对应。在这种情况下，线性泛函的作用由类似“内积”的表达式给出：
+\[
+    \langle\mathbf{v},\mathbf{v}^\prime\rangle
+    =(\mathbf{v}^\prime)^T\mathbf{v}.
+\]
+
+要把这种做法推广到一般情形，需要在 $X$ 中固定一个基
+$\mathcal{B}=\{\mathbf{b}_1,\ldots,\mathbf{b}_n\}$，并考虑它的对偶基
+$\mathcal{B}^\prime=\{\mathbf{b}_1^\prime,\mathbf{b}_2^\prime,\ldots,\mathbf{b}_n^\prime\}$，然后定义同构 $T:X\to X^\prime$，使得 $T\mathbf{b}_k=\mathbf{b}_k^\prime$，$k=1,2,\ldots,n$。
+
+这种同构在某种意义上是自然的，但它依赖于基的选择。因此，一般说来，我们没有自然的办法把 $X$ 与 $X^\prime$ 等同起来。
+
+实内积空间是个例外。由里斯表示定理（定理~\ref{thm:Riesz_representation}），我们可以很自然地把 $X$ 上的每个线性泛函与 $X$ 中的一个向量等同起来。要注意，这一对应只有在实内积空间中才是线性的。在复内积空间中，里斯表示定理也给出了 $X$ 与 $X^\prime$ 之间的自然对应，不过这个对应是共轭线性的。
+
+\subsection{一个例子——用速度（或微分算子）表示向量，用微分形式表示线性泛函}\label{sec:velocities_forms}
+
+为了说明向量与线性泛函之间的关系，让我们考虑一个来自多元微积分的例子。它引出了微分几何中的切丛、余切丛等重要概念。
+
+回忆微积分中的第二类曲线积分。一条 $\mathbb{R}^n$ 中的曲线 $\gamma$ 由其参数化给出，即函数
+\[
+    t\mapsto\mathbf{x}(t)
+    =(x_1(t),x_2(t),\ldots,x_n(t))^T
+\]
+将区间 $[a,b]$ 映到 $\mathbb{R}^n$。若 $\omega$ 是所谓的微分形式（一阶微分形式）
+\[
+    \omega=f_1(\mathbf{x})\,\mathrm{d}x_1+f_2(\mathbf{x})\,\mathrm{d}x_2+\cdots+f_n(\mathbf{x})\,\mathrm{d}x_n,
+\]
+则曲线积分
+\[
+    \int_\gamma\omega
+    =
+    \int_\gamma f_1\,\mathrm{d}x_1+f_2\,\mathrm{d}x_2+\cdots+f_n\,\mathrm{d}x_n
+\]
+通过在表达式中代入 $\mathbf{x}(t)=(x_1(t),x_2(t),\ldots,x_n(t))^T$ 来计算，也就是
+\[
+    \int_a^b
+    \left(
+        f_1(\mathbf{x}(t))\frac{\mathrm{d}x_1(t)}{\mathrm{d}t}
+        +f_2(\mathbf{x}(t))\frac{\mathrm{d}x_2(t)}{\mathrm{d}t}
+        +\cdots+
+        f_n(\mathbf{x}(t))\frac{\mathrm{d}x_n(t)}{\mathrm{d}t}
+    \right)\,\mathrm{d}t.
+\]
+
+换句话说，在每个时刻 $t$，我们先取速度
+\[
+    \mathbf{v}
+    =\frac{\mathrm{d}\mathbf{x}(t)}{\mathrm{d}t}
+    =
+    \left(
+        \frac{\mathrm{d}x_1(t)}{\mathrm{d}t},
+        \frac{\mathrm{d}x_2(t)}{\mathrm{d}t},
+        \ldots,
+        \frac{\mathrm{d}x_n(t)}{\mathrm{d}t}
+    \right)^T,
+\]
+再把线性泛函 $f=(f_1,f_2,\ldots,f_n)$，$f(\mathbf{v})=\sum_{k=1}^nf_kv_k$ 作用于它（这里 $f_k=f_k(\mathbf{x}(t))$；但固定 $t$ 后，每个 $f_k$ 都只是一个数，所以我们直接写 $f_k$），最后对所得的、依赖于 $t$ 的结果关于 $t$ 积分。
+
+\subsubsection{速度作为向量}
+
+固定 $t$，分析 $f(\mathbf{v})$。我们将说明，按照微积分中的规则，$\mathbf{v}$ 的坐标像向量坐标那样变化，而 $f$ 的坐标像线性泛函（余向量）的坐标那样变化。
+
+按照微积分中的惯例，假设 $x_k$ 是 $\mathbb{R}^n$ 中标准基下的坐标，并令
+$\mathcal{B}=\{\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_n\}$
+为 $\mathbb{R}^n$ 中另一组基。我们用 $\widetilde{x}_k$ 表示向量
+$\mathbf{x}=(x_1,x_2,\ldots,x_n)^T$ 的新坐标，即 $[\mathbf{x}]_{\mathcal{B}}=(\widetilde{x}_1,\widetilde{x}_2,\ldots,\widetilde{x}_n)^T$。
+令 $A=\{a_{k,j}\}_{k,j=1}^n$ 为坐标变换矩阵，即 $A=[I]_{\mathcal{B},\mathcal{S}}$。于是新坐标 $\widetilde{x}_k$ 可以由旧坐标表示为
+\[
+    \widetilde{x}_k=\sum_{j=1}^na_{k,j}x_j,
+    \qquad k=1,2,\ldots,n.
+\]
+因此，向量 $\mathbf{v}$ 的新坐标 $\widetilde{v}_k$ 与旧坐标 $v_j$ 的关系为
+\[
+    \widetilde{v}_k=\sum_{j=1}^na_{k,j}v_j,
+    \qquad k=1,2,\ldots,n.
+\]
+
+\subsubsection{微分形式作为线性泛函（余向量）}
+
+现在把微分形式
+\begin{equation}
+    \omega=\sum_{k=1}^nf_k\,\mathrm{d}x_k
+    \label{eq:differential_form}
+\end{equation}
+改写成新坐标 $\widetilde{x}_k$ 的形式。从新坐标到旧坐标的坐标变换矩阵是 $A^{-1}$。令
+$A^{-1}=\{\widetilde{a}_{k,j}\}_{k,j=1}^n$，于是
+\[
+    x_k=\sum_{j=1}^n\widetilde{a}_{k,j}\widetilde{x}_j,
+    \qquad
+    \mathrm{d}x_k=\sum_{j=1}^n\widetilde{a}_{k,j}\,\mathrm{d}\widetilde{x}_j,
+    \qquad k=1,2,\ldots,n.
+\]
+将它们代入式~\eqref{eq:differential_form}，得到
+\[
+    \omega
+    =\sum_{k=1}^nf_k\sum_{j=1}^n\widetilde{a}_{k,j}\,\mathrm{d}\widetilde{x}_j
+    =\sum_{j=1}^n
+    \left(\sum_{k=1}^n\widetilde{a}_{k,j}f_k\right)\,\mathrm{d}\widetilde{x}_j
+    =\sum_{j=1}^n\widetilde{f}_j\,\mathrm{d}\widetilde{x}_j,
+\]
+其中
+\[
+    \widetilde{f}_j=\sum_{k=1}^n\widetilde{a}_{k,j}f_k.
+\]
+但这恰好就是对偶空间的坐标变换规则！因此：
+\begin{center}
+    \fbox{\parbox{0.8\linewidth}{
+        按照微积分中的规则，一阶微分形式的系数按照与对偶空间坐标相同的规则变换。
+    }}
+\end{center}
+
+所以，按照微积分中采用的规则，速度 $\mathbf{v}$ 的坐标像向量坐标那样变化，而一阶微分形式的系数（坐标）像线性泛函的分量那样变化。在微分几何中，所有速度构成的空间称为{\bf 切空间}；所有一阶微分形式构成的空间是它的对偶，称为{\bf 余切空间}。
+
+
+\subsubsection{微分算子作为向量}
+
+如上所述，在微分几何中，向量通常用速度表示，即用导数 $\mathrm{d}\mathbf{x}(t)/\mathrm{d}t$ 表示。这种观点简单而直观，但有时会被认为略显朴素。
+
+另一种更“高阶”的观点（也用于微分几何，尽管通常见于更深入的教材）是用微分算子\footnote{本译本通常把从向量空间到其自身的线性变换称为“算子”。本章沿用“微分算子”这一惯用名称，其定义域和陪域未必相同。例如，当 $n\ge 1$ 时，多项式的求导运算既可看作从 $\mathbb{P}_n$ 到 $\mathbb{P}_{n-1}$ 的线性变换，也可看作 $\mathbb{P}_n$ 上的算子。——译者注}表示向量：
+\begin{equation}
+    D=\sum_kv_k\frac{\partial}{\partial x_k}.
+    \label{eq:differential_operator}
+\end{equation}
+对此，一个非正式的解释如下。假设我们要计算函数 $\Phi$ 沿着由函数 $t\mapsto\mathbf{x}(t)$ 给出的路径的导数，即
+\[
+    \frac{\mathrm{d}\Phi(\mathbf{x}(t))}{\mathrm{d}t}.
+\]
+由链式法则，在给定时刻 $t$，
+\[
+    \frac{\mathrm{d}\Phi(\mathbf{x}(t))}{\mathrm{d}t}
+    =
+    \sum_{k=1}^n
+    \left(
+        \left.\frac{\partial\Phi}{\partial x_k}\right|_{\mathbf{x}=\mathbf{x}(t)}
+    \right)x_k^\prime(t)
+    =
+    \left.D\Phi\right|_{\mathbf{x}=\mathbf{x}(t)},
+\]
+其中微分算子 $D$ 由式~\eqref{eq:differential_operator} 给出，且 $v_k=x_k^\prime(t)$。
+
+当然，我们还需要证明，微分算子的系数 $v_k$ 按照向量的坐标变换规则变化。这一点在直观上是清楚的，而且可以利用多元链式法则很容易地证明。我们把它留作习题，见下面的习题~\ref{ex:8_4_1}。
+
+\subsection{实内积空间的情形}
+
+如上所述，由里斯表示定理（定理~\ref{thm:Riesz_representation}）可知，实内积空间 $X$ 与其对偶 $X^\prime$ 典范同构。因此，我们可以说向量与泛函属于同一个空间，这既使事情变得简单，也使事情更容易混淆。
+
+\begin{remark*}
+    首先注意，若坐标变换矩阵 $S$ 是正交矩阵（$S^{-1}=S^T$），则 $(S^{-1})^T=S$。因此，对于正交坐标变换，向量与线性泛函的坐标按照相同的规则变化，所以二者之间的区别并不明显。
+
+    例如，从一个规范正交基变换到另一个规范正交基时，坐标变换矩阵就是正交矩阵。
+\end{remark*}
+
+\subsubsection{爱因斯坦记号、度量张量}
+
+令 $\mathcal{B}=\{\mathbf{b}_1,\mathbf{b}_2,\ldots,\mathbf{b}_n\}$ 为实内积空间 $X$ 的一个基，令 $\mathcal{B}^\prime=\{\mathbf{b}_1^\prime,\mathbf{b}_2^\prime,\allowbreak\ldots,\mathbf{b}_n^\prime\}$ 为其对偶基（利用里斯表示定理把对偶空间 $X^\prime$ 与 $X$ 等同起来，因此可以认为 $\mathbf{b}_k^\prime\in X$）。
+
+这里介绍微分几何中使用的标准记号，即所谓的{\bf 爱因斯坦记号}，用于处理这些基下的坐标。由于我们只处理坐标，可以假设自己是在 $\mathbb{R}^n$ 中工作，只不过使用非标准内积 $(\cdot,\cdot)_G$。这个内积由正定矩阵 $G=\{g_{j,k}\}_{j,k=1}^n$ 定义，其中 $g_{j,k}=(\mathbf{b}_k,\mathbf{b}_j)_X$。这个矩阵通常称为{\bf 度量张量}：
+\begin{equation}
+    (\mathbf{x},\mathbf{y})=(\mathbf{x},\mathbf{y})_G
+    =\sum_{j=1}^n\sum_{k=1}^ng_{j,k}x^jy^k,
+    \qquad \mathbf{x},\mathbf{y}\in\mathbb{R}^n.
+    \label{eq:metric_tensor}
+\end{equation}
+（见第~\ref{chap:BilinearandInner}~章第~\ref{sec:positive_forms_inner_products}~节）
+
+为了区分向量与线性泛函（余向量），约定把向量坐标的指标写成上标，而把线性泛函坐标的指标写成下标。因此，$x^j$，$j=1,2,\ldots,n$，表示向量 $\mathbf{x}$ 的坐标，而 $f_k$，$k=1,2,\ldots,n$，表示线性泛函 $f$ 的坐标。
+
+\begin{remark*}
+    将指标写成上标可能会造成混淆，因为需要把它与幂区分开来。不过，这是一种标准且广泛使用的记号，我们需要熟悉它。虽然我个人和许多数学家一样更喜欢无坐标记号，但所有最终计算都是在坐标中完成的，所以坐标记号不可避免。就坐标记号而言，你会发现这种记号用起来相当方便。
+\end{remark*}
+
+爱因斯坦记号的另一个约定是：在一个乘积中，如果同一指标同时出现在下标和上标位置，就表示对该指标求和。因此，$x^jf_j$ 表示 $\sum_jx^jf_j$，所以我们可以写成 $f(\mathbf{x})=x^jf_j$。
+当求和指标不止一个时，也遵循同样的约定。因此，式~\eqref{eq:metric_tensor}~可以写成
+\begin{equation}
+    (\mathbf{x},\mathbf{y})=g_{j,k}x^ky^j,
+    \qquad \mathbf{x},\mathbf{y}\in\mathbb{R}^n.
+    \label{eq:metric_tensor_einstein}
+\end{equation}
+（数学家很懒，只要能省略额外的符号，就总是想把它们省掉。）
+
+最后，爱因斯坦记号的另一个约定是{\bf 指标位置保持不变}：如果一个指标不参与求和，那么它在等式两边都保持原来的位置（下标或上标）。因此，可以写 $y^j=a^j_kx^k$，但不能写 $f_j=a^j_kx^k$，因为指标 $j$ 应当保持为上标。
+
+注意，仅知道两个向量的坐标还不足以计算它们的内积，还需要知道矩阵 $G$（通常称为度量张量）。这与爱因斯坦记号的约定相符：如果试图把 $(\mathbf{x},\mathbf{y})$ 写成标准内积，那么表达式 $x_ky_k$ 只表示坐标的乘积，因为求和要求同一个指标同时作为下标和上标。另一方面，式~\eqref{eq:metric_tensor_einstein}~则完全符合这一约定。
+
+\subsubsection{协变坐标与逆变坐标；降指标与升指标}
+
+回忆一下，实内积空间中有一个基 $\mathbf{b}_1,\ldots,\mathbf{b}_n$，其对偶基为 $\mathbf{b}_1^\prime,\allowbreak\ldots,\mathbf{b}_n^\prime$，其中 $\mathbf{b}_k^\prime\in X$（我们利用里斯表示定理将 $X$ 与其对偶 $X^\prime$ 等同起来）。给定向量 $\mathbf{x}\in X$，它可以表示为
+\begin{equation}
+    \mathbf{x}
+    =\sum_{k=1}^n(\mathbf{x},\mathbf{b}_k^\prime)\mathbf{b}_k
+    =:\sum_{k=1}^nx^k\mathbf{b}_k,
+    \label{eq:contravariant_coordinates}
+\end{equation}
+也可以表示为
+\begin{equation}
+    \mathbf{x}
+    =\sum_{k=1}^n(\mathbf{x},\mathbf{b}_k)\mathbf{b}_k^\prime
+    =:\sum_{k=1}^nx_k\mathbf{b}_k^\prime.
+    \label{eq:covariant_coordinates}
+\end{equation}
+坐标 $x_k$ 称为向量 $\mathbf{x}$ 的{\bf 协变坐标}，坐标 $x^k$ 称为其{\bf 逆变坐标}。
+
+现在来考虑这样一个问题：如何从逆变坐标得到协变坐标？
+
+按照爱因斯坦记号的约定，处理向量时使用逆变坐标，而把向量 $\mathbf{x}\in X$ 解释为线性泛函时使用协变坐标。由式~\eqref{eq:covariant_coordinates}，我们知道 $x_k=(\mathbf{x},\mathbf{b}_k)$，所以
+\[
+    x_k=(\mathbf{x},\mathbf{b}_k)
+    =\left(\sum_jx^j\mathbf{b}_j,\mathbf{b}_k\right)
+    =\sum_jx^j(\mathbf{b}_j,\mathbf{b}_k)
+    =\sum_jg_{k,j}x^j,
+\]
+或者用爱因斯坦记号写成
+\[
+    x_k=g_{k,j}x^j.
+\]
+换言之：
+
+\begin{center}
+    \fbox{\parbox{0.8\linewidth}{
+        度量张量 $G$ 是从逆变坐标 $x^k$ 到协变坐标 $x_k$ 的坐标变换矩阵。
+    }}
+\end{center}
+
+把逆变坐标转换为协变坐标的操作称为{\bf 降指标}。
+
+注意，式~\eqref{eq:metric_tensor_einstein}~中的内积公式还有如下解释：我们知道，向量 $\mathbf{x}$ 的协变坐标为 $x_j=g_{j,k}x^k$，所以 $(\mathbf{x},\mathbf{y})=x_jy^j$。类似地，由于 $G$ 对称，也可以写出 $y_k=g_{j,k}y^j$，从而 $(\mathbf{x},\mathbf{y})=x^ky_k$。换句话说：
+
+\begin{center}
+    \fbox{\parbox{0.8\linewidth}{
+        要计算两个向量的内积，首先要用度量张量 $G$ 降低其中一个向量的指标，然后把这个向量看作线性泛函，计算它在另一个向量上的值。
+    }}
+\end{center}
+
+当然，我们也可以从协变坐标 $x_j$ 转换回逆变坐标 $x^j$，这称为{\bf 升指标}。由于
+\[
+    (x_1,x_2,\ldots,x_n)^T
+    =
+    G(x^1,x^2,\ldots,x^n)^T,
+\]
+可得
+\[
+    (x^1,x^2,\ldots,x^n)^T
+    =
+    G^{-1}(x_1,x_2,\ldots,x_n)^T,
+\]
+因此此时的坐标变换矩阵是 $G^{-1}$。
+
+既然我们知道坐标变换矩阵就是度量张量，便可立即得出 $G^{-1}$ 是协变坐标下的度量张量。也就是说，若 $G^{-1}=\{g^{k,j}\}_{k,j=1}^n$，则
+\[
+    (\mathbf{x},\mathbf{y})=g^{k,j}x_jy_k.
+\]
+
+\begin{remark*}
+    从整体上看，协变坐标和逆变坐标完全可以互换。区别只在于：在一对对偶基 $\mathcal{B}$ 和 $\mathcal{B}^\prime$ 中，我们把哪一个指定为“原始”的基，哪一个指定为对偶基。选择哪个作为“原始”对象、哪个作为对偶对象，主要取决于约定俗成的做法。
+\end{remark*}
+
+\begin{remark}\label{rem:ch8_riemannian}
+    爱因斯坦记号通常用于微分几何，尤其是黎曼几何。在那里，向量被看作速度，而余向量（线性泛函）被看作一阶微分形式，见上文第~\ref{sec:velocities_forms}~节。向量和余向量显然是不同的对象，分别构成所谓的{\bf 切空间}和{\bf 余切空间}。
+
+    在黎曼几何中，人们随后在切空间上引入内积（用坐标来表示就是度量张量），这样就可以把向量与余向量（线性泛函）等同起来。用坐标表示时，这一对应正是通过上面所说的降指标和升指标来实现的。
+\end{remark}
+
+\subsection{小结}
+
+现在来总结一下前面的讨论。向量空间与它的对偶空间究竟有没有区别？
+
+简短的回答是“有”。它们是两个不同的对象。在本书讨论的有限维情形下，二者虽然同构，但把一个空间和它的对偶空间等同起来，通常并没有什么好处。
+
+即使在 $\mathbb{F}^n$ 这个最简单的例子中，把 $\mathbb{F}^n$ 中的元素看作列向量，把它的对偶空间中的元素看作行向量，也很有用（尽管对这些行向量做运算时，我们常常把它们竖着写）。第~\ref{sec:ch8_taylor}~节和第~\ref{sec:ch8_lagrange}~节讨论的泰勒公式和拉格朗日插值是更鲜明的例子。从这两个例子可以清楚地看出，线性泛函和多项式确实是截然不同的对象，把它们等同起来几乎没有什么好处。
+
+内积空间的情形有所不同，因为内积空间与其对偶空间之间有典范的对应。对于实内积空间，这个对应是线性的，所以实内积空间与其对偶空间典范同构。对于复内积空间，这个对应虽然只是共轭线性的，但把线性泛函看作向量，进而利用内积空间的结构以及正交性、自伴性、正交投影等概念，仍然很有帮助。
+
+不过，即使对于实内积空间，有时把空间和它的对偶空间看作两个不同的对象也更自然。例如，在黎曼几何中（见上文注~\ref{rem:ch8_riemannian}），向量和余向量分别来自速度和一阶微分形式。尽管引入度量张量后可以把向量和余向量等同起来，有时记住它们各自的来历，把它们看作不同的对象，反倒更方便。
+
+\begin{problemset}
+    \item \label{ex:8_4_1}令
+    \[
+        D=\sum_{k=1}^nv_k\frac{\partial}{\partial x_k}
+    \]
+    为一个微分算子。利用链式法则证明：改变基并把 $D$ 写成新坐标形式时，其系数 $v_k$ 按照向量的坐标变换规则变化。
+\end{problemset}
+
 
 \section{多重线性函数、张量}
 
+\subsection{多重线性函数}
+
+\begin{definition}
+    令 $V_1,V_2,\ldots,V_p,V$ 为定义在同一域 $\mathbb{F}$ 上的向量空间。取值于 $V$ 的{\bf 多重线性映射}（或 $p$-线性映射）是一个以 $p$ 个向量 $\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p$ 为变量的函数 $F$，其中 $\mathbf{v}_k\in V_k$，且 $F$ 对每个变量 $\mathbf{v}_k$ 都是线性的。换言之，固定除 $\mathbf{v}_k$ 以外的所有变量后，所得映射关于 $\mathbf{v}_k$ 是线性映射；对每个 $k=1,2,\ldots,p$ 都必须如此。所有这类多重线性函数所成的集合记为 $\mathcal{L}(V_1,V_2,\ldots,V_p;V)$。
+\end{definition}
+
+如果目标空间 $V$ 是标量域 $\mathbb{F}$，就称 $F$ 为{\bf 多重线性泛函}或{\bf 张量}\index{张量（tensor）}。数 $p$ 称为该多重线性泛函（张量）的{\bf 价数}。因此，价数为 $1$ 的张量是线性泛函，价数为 $2$ 的张量称为双线性型。\index{张量的价数（valency of a tensor）}
+
+\begin{example*}
+    令 $\mathbf{f}_k\in V_k^\prime$。定义多重线性泛函 $F=\mathbf{f}_1\otimes \mathbf{f}_2\otimes\cdots\otimes \mathbf{f}_p$：
+    \begin{equation}
+        (\mathbf{f}_1\otimes \mathbf{f}_2\otimes\cdots\otimes \mathbf{f}_p)
+        (\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p)
+        =
+        \mathbf{f}_1(\mathbf{v}_1)\mathbf{f}_2(\mathbf{v}_2)\cdots \mathbf{f}_p(\mathbf{v}_p),
+        \label{eq:tensor_product_functionals}
+    \end{equation}
+    其中 $\mathbf{v}_k\in V_k$，$k=1,2,\ldots,p$。多重线性泛函 $\mathbf{f}_1\otimes \mathbf{f}_2\otimes\cdots\otimes \mathbf{f}_p$ 称为泛函 $\mathbf{f}_k$ 的{\bf 张量积}。
+\end{example*}
+
+\subsubsection{多重线性函数构成向量空间}
+
+注意，在空间 $\mathcal{L}(V_1,V_2,\ldots,V_p;V)$ 中，可以自然地定义加法和数乘：
+\[
+    (F_1+F_2)(\mathbf{v}_1,\ldots,\mathbf{v}_p)
+    :=F_1(\mathbf{v}_1,\ldots,\mathbf{v}_p)+F_2(\mathbf{v}_1,\ldots,\mathbf{v}_p),
+\]
+\[
+    (\alpha F_1)(\mathbf{v}_1,\ldots,\mathbf{v}_p)
+    :=\alpha F_1(\mathbf{v}_1,\ldots,\mathbf{v}_p),
+\]
+其中 $F_1,F_2\in\mathcal{L}(V_1,V_2,\ldots,V_p;V)$，$\alpha\in\mathbb{F}$。
+
+在这些运算下，$\mathcal{L}(V_1,V_2,\ldots,V_p;V)$ 是一个向量空间。
+
+首先需要证明 $F_1+F_2$ 和 $\alpha F_1$ 仍是多重线性函数。由于“多重线性”意味着分别对每个变量线性（固定其余变量），这一点可由线性变换的相应性质得到：两个线性变换之和以及线性变换的数乘仍是线性变换，参见第~\ref{chap:BasicNotion}~章第~\ref{sec:linear_transformations_as_vectors}~节。
+
+接下来，由于 $V$ 满足向量空间的各条公理，很容易验证 $\mathcal{L}(V_1,V_2,\allowbreak \ldots,V_p;V)$ 也满足这些公理。具体细节留作练习。读者可以参考第~\ref{chap:BasicNotion}~章第~\ref{sec:linear_transformations_as_vectors}~节，其中证明了线性变换所成集合满足第~\ref{ax:scalar_distributes_over_vectors}~条公理；完全相同的证明也适用于多重线性函数，其他公理的证明也非常类似。
+
+\subsubsection{\texorpdfstring{$\mathcal{L}(V_1,V_2,\ldots,V_p;V)$ 的维数}{L(V1,V2,...,Vp;V) 的维数}}
+
+令 $\mathcal{B}_1,\mathcal{B}_2,\ldots,\mathcal{B}_p$ 分别为 $V_1,V_2,\ldots,V_p$ 中的基。由于线性变换由其在基上的作用确定，多重线性函数
+$F\in\mathcal{L}(V_1,V_2,\ldots,V_p;V)$
+由它在所有如下形式的向量组上的取值确定：
+\[
+    \mathbf{b}^{(1)}_{j_1},\mathbf{b}^{(2)}_{j_2},\ldots,\mathbf{b}^{(p)}_{j_p},
+    \qquad \mathbf{b}^{(k)}_{j_k}\in\mathcal{B}_k.
+\]
+这样的向量组总数恰好是
+\[
+    (\dim V_1)(\dim V_2)\cdots(\dim V_p).
+\]
+在 \(V\) 中选定一个基后，每个函数值 \(F(\mathbf b_{j_1}^{(1)},\mathbf b_{j_2}^{(2)},\ldots,\mathbf b_{j_p}^{(p)})\) 都由 \(\dim V\) 个坐标确定。因此，要确定多重线性函数 \(F\in\mathcal L(V_1,V_2,\ldots,V_p;V)\)，只需给出这些函数值的全部坐标，共 \((\dim V_1)(\dim V_2)\cdots(\dim V_p)(\dim V)\) 个标量。换言之，
+\[
+    \dim\mathcal{L}(V_1,V_2,\ldots,V_p;V)
+    =
+    (\dim V_1)(\dim V_2)\cdots(\dim V_p)(\dim V).
+\]
+特别地，当目标空间是标量域 $\mathbb{F}$，也就是讨论多重线性泛函时，
+\[
+    \dim\mathcal{L}(V_1,V_2,\ldots,V_p;\mathbb{F})
+    =
+    (\dim V_1)(\dim V_2)\cdots(\dim V_p).
+\]
+
+容易在 $\mathcal{L}(V_1,V_2,\ldots,V_p;\mathbb{F})$ 中找到一组基。具体而言，对 $k=1,2,\allowbreak\ldots,p$，令 $\mathcal{B}_k=\{\mathbf{b}^{(k)}_j\}_{j=1}^{\dim V_k}$ 为 $V_k$ 中的基，并令 $\mathcal{B}_k^\prime=\{\widetilde{\mathbf{b}}^{(k)}_j\}_{j=1}^{\dim V_k}$ 为其对偶基，其中 $\widetilde{\mathbf{b}}^{(k)}_j\in V_k^\prime$。
+
+\begin{proposition}\label{prop:multilinear_functional_basis}
+    向量组
+    \[
+        \widetilde{\mathbf{b}}^{(1)}_{j_1}\otimes
+        \widetilde{\mathbf{b}}^{(2)}_{j_2}\otimes\cdots\otimes
+        \widetilde{\mathbf{b}}^{(p)}_{j_p},
+        \qquad
+        1\le j_k\le\dim V_k,\quad k=1,2,\ldots,p,
+    \]
+    构成空间 $\mathcal{L}(V_1,V_2,\ldots,V_p;\mathbb{F})$ 的一组基。
+
+这里的
+$\widetilde{\mathbf{b}}^{(1)}_{j_1}\otimes\cdots\otimes\widetilde{\mathbf{b}}^{(p)}_{j_p}$
+是式~\eqref{eq:tensor_product_functionals}~中定义的泛函张量积。
+\end{proposition}
+
+\begin{proof}
+    我们希望将 $F$ 表示为
+    \begin{equation}
+        F=\sum_{j_1,j_2,\ldots,j_p}
+        \alpha_{j_1,j_2,\ldots,j_p}
+        \widetilde{\mathbf{b}}^{(1)}_{j_1}\otimes
+        \widetilde{\mathbf{b}}^{(2)}_{j_2}\otimes\cdots\otimes
+        \widetilde{\mathbf{b}}^{(p)}_{j_p}.
+        \label{eq:tensor_functional_basis_decomp}
+    \end{equation}
+    由于 $\widetilde{\mathbf{b}}^{(k)}_j(\mathbf{b}^{(k)}_\ell)=\delta_{j,\ell}$，我们有
+    \begin{equation}\label{eq:tensor_basis_match}
+        (\widetilde{\mathbf{b}}^{(1)}_{j_1}\otimes\cdots\otimes
+        \widetilde{\mathbf{b}}^{(p)}_{j_p})
+        (\mathbf{b}^{(1)}_{j_1},\ldots,\mathbf{b}^{(p)}_{j_p})=1
+    \end{equation}
+    以及
+    \begin{equation}\label{eq:tensor_basis_mismatch}
+        (\widetilde{\mathbf{b}}^{(1)}_{j_1}\otimes\cdots\otimes
+        \widetilde{\mathbf{b}}^{(p)}_{j_p})
+        (\mathbf{b}^{(1)}_{j_1^\prime},\ldots,\mathbf{b}^{(p)}_{j_p^\prime})=0
+    \end{equation}
+    对于任何指标组 $(j_1^\prime,\ldots,j_p^\prime)$，只要它与 $(j_1,\ldots,j_p)$ 不同，上式就成立。
+
+    因此，把式~\eqref{eq:tensor_functional_basis_decomp}~作用于
+    $(\mathbf{b}^{(1)}_{j_1},\ldots,\mathbf{b}^{(p)}_{j_p})$，得到
+    \[
+        \alpha_{j_1,j_2,\ldots,j_p}
+        =F(\mathbf{b}^{(1)}_{j_1},\mathbf{b}^{(2)}_{j_2},\ldots,\mathbf{b}^{(p)}_{j_p}),
+    \]
+    所以若分解~\eqref{eq:tensor_functional_basis_decomp}~存在，则它是唯一的。
+
+    另一方面，按上式定义 $\alpha_{j_1,j_2,\ldots,j_p}$，并利用式~\eqref{eq:tensor_basis_match}~和式~\eqref{eq:tensor_basis_mismatch}，可以看出式~\eqref{eq:tensor_functional_basis_decomp}~在所有由基向量组成的参数组上都成立。因此分解成立，我们确实得到了一个基。
+\end{proof}
+
+
+\subsection{张量积}
+
+\begin{definition*}
+    令 $V_1,V_2,\ldots,V_p$ 为向量空间。它们的张量积
+    \[
+        V_1\otimes V_2\otimes\cdots\otimes V_p
+    \]
+    就是集合 $\mathcal{L}(V_1^\prime,V_2^\prime,\ldots,V_p^\prime;\mathbb{F})$，即所有多重线性泛函所成的空间；这里 $V_k^\prime$ 是 $V_k$ 的对偶空间。
+\end{definition*}
+\begin{remark}\label{rem:tensor_product_basis}
+    由命题~\ref{prop:multilinear_functional_basis}~可知，若对 $k=1,2,\ldots,p$，$\mathcal{B}_k=\{\mathbf{b}^{(k)}_j\}_{j=1}^{\dim V_k}$ 是 $V_k$ 中的一组基，则
+    \begin{equation}
+        \mathbf{b}^{(1)}_{j_1}\otimes\mathbf{b}^{(2)}_{j_2}
+        \otimes\cdots\otimes\mathbf{b}^{(p)}_{j_p},
+        \qquad 1\le j_k\le\dim V_k,\quad k=1,2,\ldots,p
+        \label{eq:tensor_product_basis_ch5}
+    \end{equation}
+    是 $V_1\otimes V_2\otimes\cdots\otimes V_p$ 的一组基。这里我们把 $\mathbf{v}_k\in V_k$ 看成 $V_k^\prime$ 上的线性泛函；向量的张量积 $\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p$ 按照式~\eqref{eq:tensor_product_functionals}~定义。
+\end{remark}
+\begin{remark*}
+    向量的张量积 $\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p$ 显然对每个变量 $\mathbf{v}_k$ 都是线性的。换言之，映射 $(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p)\mapsto \mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p$ 是一个取值于 $V_1\otimes V_2\otimes\cdots\otimes V_p$ 的多重线性函数。证明留作习题，见下面的习题~\ref{ex:8_5_1}。
+\end{remark*}
+
+\begin{remark*}
+    注意，集合 $\{\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p:\mathbf{v}_k\in V_k\}$（即所有向量张量积所成的集合）严格小于 $V_1\otimes V_2\otimes\cdots\otimes V_p$，见下面的习题~\ref{ex:8_5_2}。
+\end{remark*}
+
+\subsubsection{将多重线性函数提升为张量积上的线性变换}
+
+\begin{proposition}\label{prop:universal_tensor_product}
+    对任意多重线性函数 $F\in\mathcal{L}(V_1,V_2,\ldots,V_p;V)$，存在唯一的线性变换 $T:V_1\otimes V_2\otimes\cdots\otimes V_p\to V$ 延拓 $F$，即满足
+    \begin{equation}
+        F(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p)
+        =T(\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p)
+        \label{eq:tensor_universal}
+    \end{equation}
+    对所有 $\mathbf{v}_k\in V_k$ 及 $1\le k\le p$ 成立。
+\end{proposition}
+
+\begin{remark*}
+    反过来，若 $T:V_1\otimes V_2\otimes\cdots\otimes V_p\to V$ 是线性变换，那么函数
+    \[
+        F(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p)
+        :=T(\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p)
+    \]
+    显然是 $\mathcal{L}(V_1,V_2,\ldots,V_p;V)$ 中的多重线性函数。这是因为表达式 $\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p$ 对每个变量 $\mathbf{v}_k$ 都是线性的。
+\end{remark*}
+
+\begin{proof}
+    在式~\eqref{eq:tensor_product_basis_ch5}~给出的基上定义 $T$：
+    \[
+        T(\mathbf{b}^{(1)}_{j_1}\otimes\mathbf{b}^{(2)}_{j_2}
+        \otimes\cdots\otimes\mathbf{b}^{(p)}_{j_p})
+        =
+        F(\mathbf{b}^{(1)}_{j_1},\mathbf{b}^{(2)}_{j_2},\ldots,\mathbf{b}^{(p)}_{j_p}),
+    \]
+    然后按线性将其延拓到整个空间 $V_1\otimes V_2\otimes\cdots\otimes V_p$。为了完成证明，需要说明式~\eqref{eq:tensor_universal}~对任意 $\mathbf{v}_k\in V_k$ 都成立（目前我们只知道当每个 $\mathbf{v}_k$ 都是相应基中的向量时成立）。
+
+    为此，将每个 $\mathbf{v}_k$ 展开为
+    \[
+        \mathbf{v}_k=\sum_{j_k}\alpha^{(k)}_{j_k}\mathbf{b}^{(k)}_{j_k},
+        \qquad k=1,2,\ldots,p.
+    \]
+    利用张量积对每个变量的线性，得到
+    \[
+        \mathbf{v}_1\otimes\cdots\otimes\mathbf{v}_p
+        =
+        \sum_{j_1,\ldots,j_p}
+        \alpha^{(1)}_{j_1}\cdots\alpha^{(p)}_{j_p}
+        \mathbf{b}^{(1)}_{j_1}\otimes\cdots\otimes\mathbf{b}^{(p)}_{j_p},
+    \]
+    并且，由 $F$ 对每个变量的线性，
+    \[
+        F(\mathbf{v}_1,\ldots,\mathbf{v}_p)
+        =
+        \sum_{j_1,\ldots,j_p}
+        \alpha^{(1)}_{j_1}\cdots\alpha^{(p)}_{j_p}
+        F(\mathbf{b}^{(1)}_{j_1},\ldots,\mathbf{b}^{(p)}_{j_p}).
+    \]
+    根据 $T$ 的定义，式~\eqref{eq:tensor_universal}~成立。
+\end{proof}
+
+
+\subsubsection{张量积的对偶}
+
+容易看出，张量积 $V_1\otimes V_2\otimes\cdots\otimes V_p$ 的对偶是对偶空间的张量积 $V_1^\prime\otimes V_2^\prime\otimes\cdots\otimes V_p^\prime$。
+
+事实上，由命题~\ref{prop:universal_tensor_product}~及其后的注，$\mathcal{L}(V_1,V_2,\ldots,V_p;\mathbb{F})$ 中的多重线性泛函（即 $V_1^\prime\otimes V_2^\prime\otimes\cdots\otimes V_p^\prime$ 中的元素）与线性变换 $T:V_1\otimes V_2\otimes\cdots\otimes V_p\to\mathbb{F}$（即 $V_1\otimes V_2\otimes\cdots\otimes V_p$ 的对偶空间中的元素）之间存在自然的一一对应。
+
+注意，注~\ref{rem:tensor_product_basis}~中的基与命题~\ref{prop:multilinear_functional_basis}~中的基，分别是 $V_1\otimes V_2\otimes\cdots\otimes V_p$ 和 $V_1^\prime\otimes V_2^\prime\otimes\cdots\otimes V_p^\prime$ 中的对偶基。知道这两组对偶基，就可以方便地计算两个空间之间的对偶配对，即 $\langle\mathbf{x},\mathbf{x}^\prime\rangle$，$\mathbf{x}\in V_1\otimes V_2\otimes\cdots\otimes V_p$，$\mathbf{x}^\prime\in V_1^\prime\otimes V_2^\prime\otimes\cdots\otimes V_p^\prime$。
+
+\subsection{协变张量与逆变张量}
+
+令 $X_1,X_2,\ldots,X_p$ 为向量空间，并令 $V_k$ 为 $X_k$ 或 $X_k^\prime$，其中 $k=1,2,\ldots,p$。对于多重线性函数 $F\in\mathcal{L}(V_1,V_2,\ldots,V_p;V)$，若 $V_k=X_k$，则称 $F$ 关于变量 $\mathbf{v}_k\in V_k$ 是协变的；若 $V_k=X_k^\prime$，则称 $F$ 关于该变量是逆变的。
+
+如果一个多重线性函数对所有变量都是协变的（或逆变的），就称它是协变（或逆变）多重线性函数\index{张量（tensor）!协变$\sim$（covariant）}\index{张量（tensor）!逆变$\sim$（contravariant）}。一般而言，如果一个函数对 $r$ 个变量协变、对 $s$ 个变量逆变，则称它为 $r$-协变、$s$-逆变的多重线性函数\index{张量（tensor）!$r$-协变、$s$-逆变$\sim$（$r$-covariant $s$-contravariant）}，或者简称为 $(r,s)$ 型多重线性函数，其价数为 $(r,s)$。
+
+因此，线性泛函可以解释为 $1$-协变张量（回忆一下，我们把目标空间为标量域 $\mathbb{F}$ 的多重线性泛函称为张量）。利用对偶性，向量可以解释为 $1$-逆变张量。
+
+\begin{remark*}
+    乍看之下，这套术语可能有点令人困惑。如果某个变量是向量（而非泛函），那么它作为变量是协变的，作为对象（张量）却是逆变的。不过请注意，前面我们并没有使用“协变变量”这一说法。我们说的是，若 $\mathbf{v}_k\in X_k$，则{\bf 多重线性函数关于变量 $\mathbf{v}_k$ 是协变的}。因此，所谓的{\bf 协变变量}，指的是张量中放入向量 $\mathbf{v}_k$ 的那个“槽位”，而非向量 $\mathbf{v}_k$ 本身！
+
+    所以这里并无矛盾。我们把逆变对象（张量）放入协变槽位，反之亦然。
+
+    有时人们在用语上不那么严格，会直接说协变（逆变）变量或参数。不过，通常所谓的协变（逆变），指的是张量中相应的“槽位”，而非变量本身的性质。
+\end{remark*}
+
+\subsubsection{线性变换作为张量}
+
+线性变换 $T:X_1\to X_2$ 可以解释为一个 $1$-协变、$1$-逆变张量。具体而言，定义双线性泛函
+\[
+    F(\mathbf{x}_1,\mathbf{x}_2^\prime)
+    :=\langle T\mathbf{x}_1,\mathbf{x}_2^\prime\rangle,
+    \qquad \mathbf{x}_1\in X_1,\quad \mathbf{x}_2^\prime\in X_2^\prime.
+\]
+它关于第一个变量 $\mathbf{x}_1$ 是协变的，关于第二个变量 $\mathbf{x}_2^\prime$ 是逆变的。
+
+反过来，有以下命题。
+
+\begin{proposition}\label{prop:linear_map_from_tensor}
+    给定一个 $1$-协变、$1$-逆变张量 $F\in\mathcal{L}(X_1,X_2^\prime;\mathbb{F})$，存在唯一的线性变换 $T:X_1\to X_2$，使得
+    \begin{equation}
+        F(\mathbf{x}_1,\mathbf{x}_2^\prime)
+        =\langle T\mathbf{x}_1,\mathbf{x}_2^\prime\rangle
+        \label{eq:11tensor_operator}
+    \end{equation}
+    对所有 $\mathbf{x}_1\in X_1$、$\mathbf{x}_2^\prime\in X_2^\prime$ 成立。
+\end{proposition}
+
+\begin{proof}
+    唯一性由引理~\ref{lem:uniqueness_of_functional}~直接得到，参见上面的习题~\ref{ex:8_3_1}。因此只需证明 $T$ 的存在性。
+
+    令 $\mathcal{B}_k=\{\mathbf{b}^{(k)}_j\}_{j=1}^{\dim X_k}$ 为 $X_k$ 中的基，$\mathcal{B}_k^\prime=\{\widetilde{\mathbf{b}}^{(k)}_j\}_{j=1}^{\dim X_k}$ 为 $X_k^\prime$ 中的对偶基，$k=1,2$。定义矩阵 $A=\{a_{k,j}\}_{k=1,}^{\dim X_2,}\,{\vphantom{)}}_{j=1}^{\dim X_1}$，其中
+    \[
+        a_{k,j}=F(\mathbf{b}^{(1)}_j,\widetilde{\mathbf{b}}^{(2)}_k).
+    \]
+    令 $T:X_1\to X_2$ 为满足 $[T]_{\mathcal{B}_2,\mathcal{B}_1}=A$ 的线性变换。显然（参见注~\ref{rem:matrix_entries_dual_basis}），
+    \begin{equation}\label{eq:tensor_map_basis_values}
+        \langle T\mathbf{b}^{(1)}_j,\widetilde{\mathbf{b}}^{(2)}_k\rangle
+        =a_{k,j}
+        =F(\mathbf{b}^{(1)}_j,\widetilde{\mathbf{b}}^{(2)}_k),
+    \end{equation}
+    由式~\eqref{eq:tensor_map_basis_values}~可知，式~\eqref{eq:11tensor_operator}~成立。将 $\mathbf{x}_1=\sum_j\alpha_j\mathbf{b}^{(1)}_j$ 和 $\mathbf{x}_2^\prime=\sum_k\beta_k\widetilde{\mathbf{b}}^{(2)}_k$ 展开，并利用每个变量上的线性，即可直接验证这一点。
+
+    另一个更抽象的解释是：式~\eqref{eq:11tensor_operator}~左右两边的张量在 $X_1\otimes X_2^\prime$ 的一组基上相同（参见注~\ref{rem:tensor_product_basis}），所以二者相等。更准确地说，应当先将双线性型提升为 $X_1\otimes X_2^\prime\to\mathbb{F}$ 的线性变换（泛函），见命题~\ref{prop:universal_tensor_product}；由于这些线性变换在一组基上相同，它们就相等。
+
+    还可以沿用第~\ref{sec:dual_coordinate_free}~节定义对偶变换时的思路，给出另一种无坐标的存在性证明。固定 $\mathbf{x}_1$ 后，$F(\mathbf{x}_1,\mathbf{x}_2^\prime)$ 关于 $\mathbf{x}_2^\prime$ 是线性的，因此它是 $X_2^\prime$ 上的线性泛函，也就是 $X_2$ 中的一个向量。把这个向量记作 $T(\mathbf{x}_1)$，便定义了变换 $T:X_1\to X_2$。仿照第~\ref{sec:dual_coordinate_free}~节的论证，很容易证明 $T$ 是线性变换；式~\eqref{eq:11tensor_operator}~则由 $T$ 的定义直接成立。
+\end{proof}
+
+\begin{remark*}
+    注意，也可以说命题中的函数 $F$ 定义的不是变换 $T$，而是它的对偶变换。事先如果没有作出任何约定（例如变量的次序及其解释），我们无法区分一个变换及其对偶变换。
+\end{remark*}
+
+\begin{remark*}
+    注意，若采用爱因斯坦记号，变换 $T$ 的矩阵 $A=[T]_{\mathcal{B}_2,\mathcal{B}_1}$ 的元素 $a_{j,k}$ 应写成 $a^j_k$。若 $x^k$，$k=1,2,\ldots,\dim X_1$，是向量 $\mathbf{x}\in X_1$ 的坐标，则 $\mathbf{y}=T\mathbf{x}$ 的第 $j$ 个坐标为
+    \[
+        y^j=a^j_kx^k.
+    \]
+    回忆一下，这里省略了求和符号，但默认对 $k$ 求和。还要注意，我们保持指标的位置不变，因此指标 $j$ 仍然写在上标位置。左边没有指标 $k$，是因为右边对该指标求和，它被“消去”了。
+
+    类似地，若 $x_j$，$j=1,2,\ldots,\dim X_2$，是 $\mathbf{x}^\prime\in X_2^\prime$ 的坐标，则 $\mathbf{y}^\prime:=T^\prime\mathbf{x}^\prime$ 的第 $k$ 个坐标为
+    \[
+        y_k=a^j_kx_j,
+    \]
+    这里省略了对 $j$ 的求和符号。同样，由于指标位置保持不变，$y_k$ 中的指标 $k$ 是下标。
+
+    注意，$\mathbf{x}\in X_1$ 和 $\mathbf{y}=T\mathbf{x}\in X_2$ 是向量，因此按照爱因斯坦记号的约定，它们的坐标指标应写成上标。类似地，$\mathbf{x}^\prime\in X_2^\prime$ 和 $\mathbf{y}^\prime=T^\prime\mathbf{x}^\prime\in X_1^\prime$ 是余向量，因此它们的坐标指标应写成下标。
+
+    爱因斯坦记号强调了上一条注中提到的事实：一个 $1$-协变、$1$-逆变张量同时给出线性变换及其对偶变换；表达式 $a^j_kx^k$ 给出 $T$ 的作用，而 $a^j_kx_j$ 给出其对偶变换 $T^\prime$ 的作用。
+\end{remark*}
+
+
+\subsubsection{多重线性变换作为张量}
+
+更一般地，任意多重线性变换都可以解释为张量。具体而言，给定多重线性变换
+$F\in\mathcal{L}(V_1,V_2,\ldots,V_p;V)$，张量
+$\widetilde{F}\in\mathcal{L}(V_1,V_2,\ldots,V_p,V^\prime;\mathbb{F})$可定义如下
+\begin{equation}
+    \widetilde{F}(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p,\mathbf{v}^\prime)
+    =
+    \langle F(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p),\mathbf{v}^\prime\rangle, ~~\mathbf{v}_k\in V_k, \mathbf{v}^\prime\in V^\prime.
+    \label{eq:polylinear_as_tensor}
+\end{equation}
+
+反过来，有以下命题。
+
+\begin{proposition}\label{prop:multilinear_map_from_tensor}
+    给定张量 $\widetilde{F}\in\mathcal{L}(V_1,V_2,\ldots,V_p,V^\prime;\mathbb{F})$，存在唯一的多重线性变换 $F\in\mathcal{L}(V_1,V_2,\ldots,V_p;V)$，使得式~\eqref{eq:polylinear_as_tensor}~成立。
+\end{proposition}
+
+\begin{proof}
+    由命题~\ref{prop:universal_tensor_product}，张量 $\widetilde{F}$ 可以提升为一个线性变换（泛函） $\widetilde{T}:V_1\otimes V_2\otimes\cdots\otimes V_p\otimes V^\prime\to\mathbb{F}$，使得
+    \[
+        \widetilde{F}(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p,\mathbf{v}^\prime)
+        =
+        \widetilde{T}(\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p\otimes\mathbf{v}^\prime)
+    \]
+    对所有 $\mathbf{v}_k\in V_k$ 和 $\mathbf{v}^\prime\in V^\prime$ 成立。
+
+    令 $W:=V_1\otimes V_2\otimes\cdots\otimes V_p$。
+    若 $\mathbf{w}\in W$ 且 $\mathbf{v}^\prime\in V^\prime$，则
+    $\mathbf{w}\otimes\mathbf{v}^\prime\in
+    V_1\otimes V_2\otimes\cdots\otimes V_p\otimes V^\prime$。
+    因此，可以定义双线性泛函（张量）$G\in\mathcal{L}(W,V^\prime;\mathbb{F})$：
+    \[
+        G(\mathbf{w},\mathbf{v}^\prime):=
+        \widetilde{T}(\mathbf{w}\otimes\mathbf{v}^\prime).
+    \]
+    根据命题~\ref{prop:linear_map_from_tensor}，$G$ 对应于一个线性变换；也就是说，存在唯一的线性变换 $T:W\to V$，使得
+    \[
+        G(\mathbf{w},\mathbf{v}^\prime)
+        =\langle T\mathbf{w},\mathbf{v}^\prime\rangle,
+        \qquad \forall\mathbf{w}\in W,\quad\forall\mathbf{v}^\prime\in V^\prime.
+    \]
+    再由线性变换 $T$ 得到多重线性映射
+    $F\in\mathcal{L}(V_1,V_2,\ldots,V_p;V)$：
+    \[
+        F(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p)
+        =T(\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p),
+    \]
+    参见命题~\ref{prop:universal_tensor_product}~后的注。
+
+    $F$ 的唯一性与命题~\ref{prop:linear_map_from_tensor}~中的情形一样，是引理~\ref{lem:uniqueness_of_functional}~的直接推论。细节留给读者。
+\end{proof}
+
+本节说明：
+
+\begin{center}
+    \fbox{\parbox{0.8\linewidth}{
+        张量在多重线性代数中具有普遍性，因为任意多重线性变换都可以被视为张量，反之亦然。
+    }}
+\end{center}
+
+\begin{problemset}
+    \item \label{ex:8_5_1}证明向量张量积 $\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p$ 关于每个变量 $\mathbf{v}_k$ 都是线性的。
+
+    \item \label{ex:8_5_2}证明集合 $\{\mathbf{v}_1\otimes\mathbf{v}_2\otimes\cdots\otimes\mathbf{v}_p:\mathbf{v}_k\in V_k\}$（即所有向量张量积所成的集合）严格小于 $V_1\otimes V_2\otimes\cdots\otimes V_p$。
+
+    \item 证明命题~\ref{prop:multilinear_map_from_tensor}~中的变换 $F$ 是唯一的。
+\end{problemset}
+
 \section{张量的坐标变换公式}
+
+之所以区分协变变量和逆变变量，主要是因为换基时二者的坐标遵循不同的变换规则。因此，协变向量和逆变向量的分量也按不同的规则变换。
+
+本节将详细讨论这一点。坐标表示极为重要。例如，理论研究可以不选坐标系，而数值计算总要在某个坐标系中进行。
+
+\subsection{张量的坐标表示}
+
+令 $F$ 为一个 $r$-协变、$s$-逆变张量，$r+s=p$。令$\mathbf{x}_1,\ldots,\mathbf{x}_r$
+为协变槽位中的变量，$\mathbf{x}_k\in X_k$；令
+$\mathbf{f}_1,\ldots,\mathbf{f}_s$
+为逆变槽位中的变量，$\mathbf{f}_k\in X_{r+k}^\prime$。把协变变量写在前面，于是张量记作 $F(\mathbf{x}_1,\ldots,\mathbf{x}_r,\mathbf{f}_1,\ldots,\mathbf{f}_s)$。
+
+对每个 $k=1,\ldots,p$，固定 $X_k$ 的基$    \mathcal{B}_k
+    =
+    \{
+    \mathbf{b}^{(k)}_j
+    \}_{j=1}^{\dim X_k}$，
+并令$
+    \mathcal{B}_k^\prime
+    =
+    \{
+    \widetilde{\mathbf{b}}^{(k)}_j
+    \}_{j=1}^{\dim X_k}
+$
+为其对偶基。
+
+对 $k=1,\ldots,r$，记 $\mathbf{x}_k\in X_k$ 在基 $\mathcal{B}_k$ 下的坐标为 $x_{(k)}^j$（$1\le j\le\dim X_k$）。
+对 $k=1,\ldots,s$，记 $\mathbf{f}_k\in X_{r+k}^\prime$ 在对偶基 $\mathcal{B}_{r+k}^\prime$ 下的坐标为 $f^{(k)}_j$（$1\le j\le\dim X_{r+k}$）。
+按照爱因斯坦记号，向量坐标用上标，余向量坐标用下标。
+
+\begin{proposition}\label{prop:tensor_coordinate_representation}
+    记
+    \begin{equation}\label{eq:tensor_entries}
+        \varphi^{k_1,\ldots,k_s}_{j_1,\ldots,j_r}
+        :=
+        F(
+        \mathbf{b}^{(1)}_{j_1},
+        \ldots,
+        \mathbf{b}^{(r)}_{j_r},
+        \widetilde{\mathbf{b}}^{(r+1)}_{k_1},
+        \ldots,
+        \widetilde{\mathbf{b}}^{(r+s)}_{k_s}).
+    \end{equation}
+    则在爱因斯坦记号下，
+    \begin{equation}\label{eq:tensor_coordinate_expansion}
+        F(
+        \mathbf{x}_1,\ldots,\mathbf{x}_r,
+        \mathbf{f}_1,\ldots,\mathbf{f}_s)
+        =
+        \varphi^{k_1,\ldots,k_s}_{j_1,\ldots,j_r}
+        x^{j_1}_{(1)}
+        \cdots
+        x^{j_r}_{(r)}
+        f^{(1)}_{k_1}
+        \cdots
+        f^{(s)}_{k_s}.
+    \end{equation}
+    这里默认对所有 $j_1,\ldots,j_r,k_1,\ldots,k_s$ 求和。
+\end{proposition}
+
+括号中的 $(1),\ldots,(r)$ 或 $(1),\ldots,(s)$ 不是指标，只是标明变量的次序。因此，式~\eqref{eq:tensor_coordinate_expansion}~右边的各个指标都参与了求和，因而没有留下自由指标。给定各个 $\mathbf{x}_k$ 和 $\mathbf{f}_k$ 后，右边就是一个标量。
+
+\begin{proof}
+    式~\eqref{eq:tensor_entries}~意味着
+    \eqref{eq:tensor_coordinate_expansion}
+    在每一个变量都是相应基向量时成立。把每个参数按相应基展开，再对各个变量逐一利用线性，就得到
+    \eqref{eq:tensor_coordinate_expansion}。计算本身很简单，只是指标太多，公式写出来可能很长，看上去也挺吓人。为了少写几行这样的大公式，我们把这个计算留给读者作练习。
+
+    为了不让读者觉得我们在敷衍，下面再给出一个更“高深”（也就是更抽象）的解释，完全用不着计算！
+    注意，式~\eqref{eq:tensor_coordinate_expansion}~的左右两边各定义了一个张量。由命题~\ref{prop:universal_tensor_product}，它们都可提升为 $X_1\otimes\cdots\otimes X_r\otimes X_{r+1}^\prime\otimes\cdots\otimes X_{r+s}^\prime$ 上的线性泛函。
+
+    把证明开头的话换个说法，式~\eqref{eq:tensor_entries}~表明，这两个泛函在上述张量积的下列每个基向量上都取相同的值：
+    \[
+        \mathbf{b}^{(1)}_{j_1}\otimes\cdots\otimes\mathbf{b}^{(r)}_{j_r}
+        \otimes\widetilde{\mathbf{b}}^{(r+1)}_{k_1}\otimes\cdots\otimes\widetilde{\mathbf{b}}^{(r+s)}_{k_s}.
+    \]
+    因此这两个泛函相等，原来的两个张量也就相等。
+\end{proof}
+
+数 $\varphi^{k_1,\ldots,k_s}_{j_1,\ldots,j_r}$ 称为张量 $F$ 在基 $\mathcal{B}_k$（$k=1,2,\ldots,p$）下的{\bf 分量}。
+
+现在，对每个 $k$ 再取 $X_k$ 中的另一组基 $\mathcal{A}_k$，并令
+$\mathcal{A}_k^\prime$ 为其对偶基。下面研究当基从 $\mathcal{B}_k$ 改为 $\mathcal{A}_k$ 时，张量分量怎样变化。
+
+\subsection{爱因斯坦记号下的坐标变换公式}\label{sec:einstein_coordinate_change}
+
+先把第~\ref{sec:dual_coordinate_formula}~节讨论过的向量与线性泛函的坐标变换公式用爱因斯坦记号重写一遍。
+
+设 $X$ 中有两个基 $\mathcal{B}$ 和 $\mathcal{A}$，并令
+\[
+    A=[I]_{\mathcal{A},\mathcal{B}}
+\]
+为从 $\mathcal{B}$ 坐标到 $\mathcal{A}$ 坐标的坐标变换矩阵。
+
+若 $\mathbf{x}\in X$，记它在 $\mathcal{B}$ 下的坐标为 $x^k$，在
+$\mathcal{A}$ 下的坐标为 $\widetilde{x}^k$。若
+$\mathbf{f}\in X^\prime$，记其在 $\mathcal{B}^\prime$ 下的坐标为 $f_k$，在
+$\mathcal{A}^\prime$ 下的坐标为 $\widetilde{f}_k$。这里 $\mathcal{B}^\prime$ 和 $\mathcal{A}^\prime$ 分别是 $\mathcal{B}$ 和 $\mathcal{A}$ 的对偶基。
+
+把矩阵 $A$ 的元素写成 $(A)^j_k$，其中上标 $j$ 表示行号。于是向量的坐标变换公式为
+\begin{equation}\label{eq:einstein_vector_change}
+    \widetilde{x}^j=(A)^j_kx^k.
+\end{equation}
+类似地，把 $A^{-1}$ 的元素写成 $(A^{-1})^k_j$，其中上标 $k$ 仍表示行号。于是对偶空间中的坐标变换公式为
+\begin{equation}\label{eq:einstein_covector_change}
+    \widetilde{f}_j
+    =
+    (A^{-1})^k_jf_k.
+\end{equation}
+这里固定列号 $j$，对 $k$ 求和，也就是沿 $A^{-1}$ 的第 $j$ 列求和。
+所以，对偶空间中的坐标变换矩阵确实是 $(A^{-1})^T$。
+
+我们在这里没有证明新东西，只是把
+\eqref{eq:dual_change_coordinate}
+改写成爱因斯坦记号。
+
+\begin{remark*}
+    虽然后面并不需要，还是可以继续玩玩爱因斯坦记号。等式
+    \[
+        A^{-1}A=I,\qquad AA^{-1}=I
+    \]
+    可分别用爱因斯坦记号重写为
+    \[
+        (A)^j_k(A^{-1})^k_l=\delta_{j,l},
+        \qquad
+        (A^{-1})^k_j(A)^j_l=\delta_{k,l}.
+    \]
+\end{remark*}
+
+\subsection{张量的一般坐标变换公式}
+
+现在可以给出一般张量的坐标变换公式。
+
+对$k=1,\ldots,p:=r+s$，令
+$A_k:=[I]_{\mathcal{A}_k,\mathcal{B}_k}$
+为第 $k$ 个空间中从旧基 $\mathcal{B}_k$ 到新基 $\mathcal{A}_k$ 的坐标变换矩阵，并令 $A_k^{-1}$ 为其逆矩阵。
+
+仍按第~\ref{sec:einstein_coordinate_change}~节的约定，把矩阵 $A$ 的元素记作 $(A)^j_k$，其中上标 $j$ 表示行号。
+
+\begin{proposition}\label{prop:tensor_change_coordinate}
+    设 $F$ 是一个 $r$-协变、$s$-逆变张量。令
+    \[
+        \varphi^{k_1,\ldots,k_s}_{j_1,\ldots,j_r}
+        \qquad\text{和}\qquad
+        \widetilde{\varphi}^{k_1,\ldots,k_s}_{j_1,\ldots,j_r}
+    \]
+    分别为 $F$ 在旧基 $\mathcal{B}_k$ 和新基 $\mathcal{A}_k$ 中的分量。则
+    \[
+        \widetilde{\varphi}^{k_1,\ldots,k_s}_{j_1,\ldots,j_r}
+        =
+        \varphi^{k_1^\prime,\ldots,k_s^\prime}_{j_1^\prime,\ldots,j_r^\prime}
+        (A_1^{-1})^{j_1^\prime}_{j_1}
+        \cdots
+        (A_r^{-1})^{j_r^\prime}_{j_r}
+        \cdot
+        (A_{r+1})^{k_1}_{k_1^\prime}
+        \cdots
+        (A_{r+s})^{k_s}_{k_s^\prime},
+    \]
+    其中默认对
+    $j_1^\prime,\ldots,j_r^\prime,k_1^\prime,\ldots,k_s^\prime$
+    求和。
+\end{proposition}
+
+
+由于指标很多，这个公式第一眼看上去相当复杂。但只要抓住核心思想，它其实很简单，也很好记。说得不那么严格些，可以扼要概括为
+\begin{center}
+    \fbox{\parbox{0.8\linewidth}{
+    要把旧张量分量
+    $\varphi^{k_1,\ldots,k_s}_{j_1,\ldots,j_r}$
+    变成新张量分量
+    $\widetilde{\varphi}^{k_1,\ldots,k_s}_{j_1,\ldots,j_r}$，
+    对每一个协变指标（下标）应用余向量的坐标变换规则
+    \eqref{eq:einstein_covector_change}；
+    对每一个逆变指标（上标）应用向量的坐标变换规则
+    \eqref{eq:einstein_vector_change}。
+    }}
+\end{center}
+
+\begin{proof}[命题~\ref{prop:tensor_change_coordinate}~的证明]
+    非正式地说，证明的思路非常简单：我们每次只改变一个基，并根据张量在相应变量中是协变还是逆变，分别应用坐标变换公式~\eqref{eq:einstein_covector_change}~或~\eqref{eq:einstein_vector_change}。
+
+    为了写出严谨的形式证明，我们对 $r$ 和 $s$（即张量的协变参数和逆变参数的个数）使用归纳法。当 $r=1,s=0$ 以及 $r=0,s=1$ 时，命题分别就是公式~\eqref{eq:einstein_covector_change}~和~\eqref{eq:einstein_vector_change}，因此成立。
+
+    现在假设命题对某个 $r$ 和 $s$ 已经成立。我们来证明它对 $r+1,s$ 和 $r,s+1$ 也成立。
+
+    我们只处理后一种情形；另一种情形完全类似。主要思想是，先改变前 $p=r+s$ 个基并使用归纳假设；然后改变最后一个基并使用公式~\eqref{eq:einstein_vector_change}。
+
+    具体地说，令
+    $\widehat{\varphi}^{k_1,\ldots,k_s,k_{s+1}}_{j_1,\ldots,j_r}$
+    表示一个 $(r,s+1)$ 型张量 $F$ 在基\linebreak
+    $\mathcal{A}_1,\ldots,\mathcal{A}_p,\mathcal{B}_{p+1}$，$p=r+s$ 中的分量。
+
+    \begingroup\emergencystretch=1em
+    固定指标 $k_{s+1}$，考虑 $r$-协变、$s$-逆变张量 $F\Bigl(\mathbf{x}_1,\ldots,\mathbf{x}_r,\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_s,\widetilde{\mathbf{b}}^{(r+s+1)}_{k_{s+1}}\Bigr)$，其中 $\mathbf{x}_1,\ldots,\mathbf{x}_r,\mathbf{f}_1,\ldots,\mathbf{f}_s$ 是变量。显然，
+    $\varphi^{k_1,\ldots,k_s,k_{s+1}}_{j_1,\ldots,j_r}$
+    和
+    $\widehat{\varphi}^{k_1,\ldots,k_s,k_{s+1}}_{j_1,\ldots,j_r}$
+    分别是这个张量在基
+    $\mathcal{B}_1,\ldots,\mathcal{B}_p$
+    和
+    $\mathcal{A}_1,\ldots,\mathcal{A}_p$
+    中的分量（你能看出为什么吗？）。回忆一下，这里的指标 $k_{s+1}$ 是固定的。\par\endgroup
+
+    由归纳假设，
+    \begin{equation}
+        \widehat{\varphi}^{k_1,\ldots,k_s,k_{s+1}}_{j_1,\ldots,j_r}
+        =
+        \varphi^{k_1^\prime,\ldots,k_s^\prime,k_{s+1}}_{j_1^\prime,\ldots,j_r^\prime}
+        (A_1^{-1})^{j_1^\prime}_{j_1}\cdots
+        (A_r^{-1})^{j_r^\prime}_{j_r}
+        (A_{r+1})^{k_1}_{k_1^\prime}\cdots
+        (A_{r+s})^{k_s}_{k_s^\prime}.
+        \label{eq:tensor_change_induction}
+    \end{equation}
+    注意，我们没有对指标 $k_{s+1}$ 作任何假设，所以式~\eqref{eq:tensor_change_induction}~对所有 $k_{s+1}$ 都成立。
+
+    现在固定指标 $j_1,\ldots,j_r,k_1,\ldots,k_s$，并考虑关于变量 $\mathbf{f}_{s+1}$ 的 $1$-逆变张量
+    \[
+        F\left(
+        \mathbf{a}^{(1)}_{j_1},\ldots,\mathbf{a}^{(r)}_{j_r},
+        \widetilde{\mathbf{a}}^{(r+1)}_{k_1},\ldots,
+        \widetilde{\mathbf{a}}^{(r+s)}_{k_s},
+        \mathbf{f}_{s+1}
+        \right).
+    \]
+    这里 $\mathbf{a}^{(k)}_j$ 是基 $\mathcal{A}_k$ 中的向量，而
+    $\widetilde{\mathbf{a}}^{(k)}_j$ 是对偶基 $\mathcal{A}_k^\prime$ 中的向量。
+
+    同样很容易看出，
+    \[\widehat{\varphi}^{k_1,\ldots,k_s,k_{s+1}}_{j_1,\ldots,j_r}\quad
+    \text{和}\quad
+    \widetilde{\varphi}^{k_1,\ldots,k_s,k_{s+1}}_{j_1,\ldots,j_r}
+    \]
+    （$k_{s+1}=1,2,\ldots,\dim X_{p+1}$）分别是这个泛函在基 $\mathcal{B}_{p+1}$ 和 $\mathcal{A}_{p+1}$ 中的分量。根据公式~\eqref{eq:einstein_vector_change}，
+    \[
+        \widetilde{\varphi}^{k_1,\ldots,k_s,k_{s+1}}_{j_1,\ldots,j_r}
+        =
+        \widehat{\varphi}^{k_1,\ldots,k_s,k_{s+1}^\prime}_{j_1,\ldots,j_r}
+        (A_{p+1})^{k_{s+1}}_{k_{s+1}^\prime}.
+    \]
+    由于我们没有对指标 $j_1,\ldots,j_r,k_1,\ldots,k_s$ 作任何假设，上面的恒等式对它们的所有组合都成立。把它与式~\eqref{eq:tensor_change_induction}~结合起来，就得到命题对价数 $(r,s+1)$ 的张量成立。
+
+    对价数 $(r+1,s)$ 的情形，处理方法完全相同；唯一的区别是，最后得到的是一个 $1$-协变张量，因此最后使用公式~\eqref{eq:einstein_covector_change}~而不是公式~\eqref{eq:einstein_vector_change}。
+\end{proof}
