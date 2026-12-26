@@ -24,7 +24,7 @@
 向量$\mathbf{v}$称为$A$（相应于特征值$\lambda$的）\textbf{特征向量}。\index{特征向量（eigenvector）}
 
 如果我们知道$\lambda$是特征值，则很容易求出特征向量：只需解方程$A\mathbf{x}=\lambda\mathbf{x}$，或与之等价的\[(A-\lambda I)\mathbf{x}=\mathbf{0}.\]
-所以，求出\textbf{所有}相应于特征值$\lambda$的特征向量，就是求出$A-\lambda I$的零空间。这个零空间$\ker(A-\lambda I)$，即所有特征向量及$\mathbf{0}$向量所成的集合，称为\textbf{特征空间}。
+所以，求出$A-\lambda I$的零空间，即可求出\textbf{所有}相应于特征值$\lambda$的特征向量。这个零空间$\ker(A-\lambda I)$，即所有特征向量及$\mathbf{0}$向量所成的集合，称为\textbf{特征空间}。
 
 算子$A$的全体特征值构成的集合称为$A$的\textbf{谱}，常记为$\sigma(A)$。\index{谱（spectrum）}
 
@@ -58,7 +58,6 @@
 这是因为$\det S^{-1}=1/\det S$。
 又注意到，如果$A=SBS^{-1}$，那么\[A-\lambda I=SBS^{-1}-\lambda SIS^{-1}=S(BS^{-1}-\lambda IS^{-1})=S(B-\lambda I)S^{-1},\]
 因此矩阵$A-\lambda I$和$B-\lambda I$是相似的。因此\[\det(A-\lambda I)=\det(B-\lambda I),\]即
-
 \begin{center}
     \fbox{相似矩阵的特征多项式是一样的。}
 \end{center}
@@ -68,7 +67,7 @@
 
 换言之，同一线性变换关于不同基的矩阵是相似的。
 
-因此，我们可定义算子的特征多项式为这个算子在某个基下的矩阵的特征多项式。如上所讨论的，这并不依赖于基的选取，因此这样定义算子的特征多项式是完善的。
+因此，我们可定义算子的特征多项式为这个算子在某个基下的矩阵的特征多项式。如上所讨论的，所得多项式并不依赖于基的选取，因此算子的特征多项式有了明确的定义。
 
 \subsection{复向量空间 VS 实向量空间}\label{subsec:complex_vs_real}
 
@@ -80,7 +79,7 @@
 
 注意，抽象的实向量空间上的算子也总能被看成复向量空间上的算子。一种简易的处理方式是，取定一个基（回忆一下：本章中的所有向量空间都是有限维的），然后围绕关于这个基的坐标向量展开讨论，并且允许坐标中出现复数——这其实就是完成从$\mathbb{R}^n$上算子到$\mathbb{C}^n$上算子的迁移（上段所述内容）。
 
-这迁移过程其实就展现了实向量空间的所谓\textbf{复化}，而且它还不依赖于基的选取。复化的一种“高端”而又抽象的建构方式可以解释它为什么不依赖于基的选取，这将在第 \ref{chap:InnerProduct} 章第 \ref{subsec:complexification} 节详述。
+这迁移过程其实就展现了实向量空间的所谓\textbf{复化}，而且它还不依赖于基的选取。复化的一种“高深”而又抽象的建构方式可以解释它为什么不依赖于基的选取，这将在第 \ref{chap:InnerProduct} 章第 \ref{subsec:complexification} 节详述。
 
 \subsection{特征值的重数}
 
@@ -90,7 +89,7 @@
 
 如果$\lambda$是算子（矩阵）$A$的特征值，那么它是特征多项式$p(z)=\det(A-zI)$的根。此根的重数称为特征值$\lambda$的\textbf{（代数）重数}。\index{虫@重数（multiplicity）!代数$\sim$（algebraic）}
 
-任意$n$次多项式$p(z)=\sum_{k=0}^{n}a_{k}z^{k}$都恰有$n$个复根（以重数计）。\index{以重数计（counting multiplicities）}“\textbf{以重数计}”的意思是，如果一个根的重数为$d$，就需要列出它$d$次，并且在计数时重复数$d$次。换言之，$p$可表示为\[p(z)=a_n(z-\lambda_1)(z-\lambda_2)\ldots(z-\lambda_n).\]其中$\lambda_{1},\lambda_{2},\ldots,\lambda_{n}$是复根（以重数计）。
+任意$n$次多项式$p(z)=\sum_{k=0}^{n}a_{k}z^{k}$都恰有$n$个复根（以重数计）。\index{以重数计（counting multiplicities）}“\textbf{以重数计}”的意思是，如果一个根的重数为$d$，就需要列出$d$次，也就是算作$d$个根。换言之，$p$可表示为\[p(z)=a_n(z-\lambda_1)(z-\lambda_2)\ldots(z-\lambda_n).\]其中$\lambda_{1},\lambda_{2},\ldots,\lambda_{n}$是复根（以重数计）。
 
 特征值还有另一种重数：特征空间$\ker(A-\lambda I)$的维数称为特征值$\lambda$的\textbf{几何重数}。\index{虫@重数（multiplicity）!几何$\sim$（geometric）}
 
@@ -140,7 +139,7 @@
         \item $n$维向量空间上的每个线性算子都有$n$个互异的特征值；
         \item 一矩阵如果有一个特征向量，就有无数个特征向量；
         \item 存在没有实特征值的实方阵；
-        \item 存在没有（复）特征值的方阵；
+        \item 存在没有（复）特征向量的方阵；
         \item 相似矩阵的特征值总相同；
         \item 相似矩阵的特征向量总相同；
         \item 矩阵$A$的两个特征向量的和（非零）总是特征向量；
@@ -187,7 +186,7 @@
 
 \subsection{预备知识}
 
-设向量空间$V$上的算子$A$满足$V$有由$A$的特征向量构成的基$\mathcal{B}=\{\mathbf{b}_{1},\mathbf{b}_{2},\ldots,\mathbf{b}_{n}\}$，$\lambda_1,\lambda_2,\dots,\lambda_n$是它们对应的特征值。那么$A$关于这个基的矩阵就是对角元为$\lambda_1,\lambda_2,\dots,\lambda_n$的对角矩阵
+设$A$是向量空间$V$上的算子，$V$有由$A$的特征向量构成的基$\mathcal{B}=\{\mathbf{b}_{1},\mathbf{b}_{2},\ldots,\mathbf{b}_{n}\}$，$\lambda_1,\lambda_2,\dots,\lambda_n$是它们对应的特征值。那么$A$关于这个基的矩阵就是对角元为$\lambda_1,\lambda_2,\dots,\lambda_n$的对角矩阵
 \begin{equation}\label{diag_in_certain_basis}
     [A]_{\mathcal{BB}}=\operatorname{diag}\{\lambda_1,\lambda_2,\ldots,\lambda_n\}=
     \begin{pNiceMatrix}[margin]
@@ -249,7 +248,7 @@
                                   &           &        & e^{\lambda_nt}
     \end{pNiceMatrix}.\]
 
-现设$A$是$\mathbb{F}^n$上的算子。为求出算子$A^N$和$e^{tA}$在标准基$\mathcal{S}$下的矩阵，回想一下坐标变换矩阵$[I]_\mathcal{SB}$是各列为$\mathbf{b}_{1},\mathbf{b}_{2},\ldots,\mathbf{b}_{n}$的矩阵。称该矩阵为$\mathcal{S}$，那么根据坐标变换公式可得
+现设$A$是$\mathbb{F}^n$上的算子。为求出算子$A^N$和$e^{tA}$在标准基$\mathcal{S}$下的矩阵，回想一下坐标变换矩阵$[I]_\mathcal{SB}$是各列为$\mathbf{b}_{1},\mathbf{b}_{2},\ldots,\mathbf{b}_{n}$的矩阵。称该矩阵为$S$，那么根据坐标变换公式可得
 \[A=[A]_\mathcal{SS} = S\begin{pNiceMatrix}[margin]
         \lambda_1                 &           &        &  \Block{2-1}<\LARGE>{0}                         \\
                                   & \lambda_2 &        &  \\
@@ -285,7 +284,7 @@ $e^{tA}$的矩阵表达式也类似。
     \end{equation}
 
     向 \eqref{nontrivial_comb_of_eigenvector} 作用$A-\lambda_r I$，并且利用$(A-\lambda_{r}I)\mathbf{v}_{r}=\mathbf{0}$，可得\[\sum_{k=1}^{r-1}c_k(\lambda_k-\lambda_r)\mathbf{v}_k=\mathbf{0}.\]
-    由归纳假设，向量$\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_{r-1}$线性无关，所以$c_k(\lambda_k-\lambda_r)$对$k=1,2,\dots,r-1$成立。因为$\lambda_k\ne \lambda_r$，我们可知$c_k=0$对$k<r$成立。于是，由 \eqref{nontrivial_comb_of_eigenvector} 得$c_r=0$，即此式实为平凡线性组合。
+    由归纳假设，向量$\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_{r-1}$线性无关，所以$c_k(\lambda_k-\lambda_r)=0$对$k=1,2,\dots,r-1$成立。因为$\lambda_k\ne \lambda_r$，我们可知$c_k=0$对$k<r$成立。于是，由 \eqref{nontrivial_comb_of_eigenvector} 得$c_r=0$，即此式实为平凡线性组合。
 \end{proof}
 
 \begin{corollary}\label{cor:diagonalizable_suff_1}
@@ -395,7 +394,7 @@ $$
 \left| \begin{array}{cc} 1 - \lambda & 2 \\ 8 & 1 - \lambda \end{array} \right| = (1 - \lambda)^2 - 16$$
 该多项式的根是 $\lambda = 5$ 和 $\lambda = -3$。对特征值 $\lambda = 5$
 $$A - 5I = \left( \begin{array}{cc} 1 - 5 & 2 \\ 8 & 1 - 5 \end{array} \right) = \left( \begin{array}{cc} -4 & 2 \\ 8 & -4 \end{array} \right)$$
-其零空间的基由单个向量 $(1,2)^T$构成，所以这就是该特征值对应的特征向量。
+其零空间的基由单个向量 $(1,2)^T$构成，因此它可作为该特征值对应的特征向量。
 
 类似地，对于 $\lambda = -3$
 $$
@@ -413,7 +412,7 @@ $$\left|\begin{array}{cc}1-\lambda&2\\-2&1-\lambda\end{array}\right|=(1-\lambda)
 $$A-\lambda I=\left(\begin{array}{cc}-2i&2\\-2&-2i\end{array}\right)$$
 该矩阵的秩为$1$，所以特征空间$\ker (A-\lambda I)$ 由一个向量张成，比如 $(1,i)^T$。
 
-因为$A$为实矩阵，我们不需要求$\lambda=1-2i$的特征向量，而是只需取上面特征向量的复共轭（见下习题 \ref{ex:4_2_2}）。所以，对应于$\lambda=1-2i$的特征向量是 $(1,-i)^{T}$，所以矩阵$A$可对角化为
+因为$A$为实矩阵，我们不需要求$\lambda=1-2i$的特征向量，而是只需取上面特征向量的复共轭（见下习题 \ref{ex:4_2_2}），故对应于$\lambda=1-2i$的特征向量是 $(1,-i)^{T}$，所以矩阵$A$可对角化为
 $$A=\left(\begin{array}{cc}1&1\\i&-i\end{array}\right)\left(\begin{array}{cc}1+2i&0\\0&1-2i\end{array}\right)\left(\begin{array}{cc}1&1\\i&-i\end{array}\right)^{-1}.$$
 
 \subsubsection{不可对角化的矩阵}
@@ -468,7 +467,7 @@ $$\left|\begin{array}{cc}1-\lambda&1\\0&1-\lambda\end{array}\right|=(1-\lambda)^
         你觉得这是巧合吗？
     \end{probenumerate}
     \item 令$A$为$5\times 5$矩阵，具有$3$个特征值（此处不按重数计）。假设我们知道其中一个特征空间是三维的，能否确定$A$是否可对角化？
-    \item 举出一例不可对角化的$3\times 3$矩阵。在构造出这个矩阵后，你能否使其看上去“一般化”，即看不出该矩阵的特殊结构？
+    \item 举出一例不可对角化的$3\times 3$矩阵。在构造出这个矩阵后，你能否使其看上去普通些，即看不出该矩阵的特殊结构？
     \item 令非零矩阵$A$满足$A^5=\mathbf{0}$。证明：$A$不可对角化。更一般地，任何非零的幂零矩阵，即满足$A^N=\mathbf{0}$的非零矩阵$A$都不可对角化。
     \item 转置变换的特征值：
     \begin{probenumerate}

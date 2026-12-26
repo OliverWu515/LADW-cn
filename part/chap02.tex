@@ -114,7 +114,7 @@
 \begin{center}
   \fbox{\parbox{0.8\linewidth}{一种描述（或记忆）这些初等矩阵的方式是：它们是向恒等矩阵$I$施加对应行变换的结果。}}
 \end{center}
-注意所有初等矩阵都可逆（这对应于行变换的可逆性）。第一个矩阵的逆就是其本身。要得到第二个矩阵的逆，只需将$a$换成$1/a$。最后，通过将$a$换成$-a$可得第三个矩阵的逆。这些逆的正确性同样可通过观察列向量乘以它们会发生何种变化来检验。
+注意所有初等矩阵都可逆（这对应于行变换的可逆性）。第一个矩阵的逆就是其本身。要得到第二个矩阵的逆，只需将$a$换成$1/a$。最后，通过将$a$换成$-a$可得第三个矩阵的逆。要检验这样求出的逆矩阵是否正确，同样只需看看它们怎样作用于列向量。
 
 因此，对方程组$A\mathbf{x}=\mathbf{b}$的增广矩阵做一次行变换，等价于在等式两端同时左乘一个特定的可逆矩阵$E$。在等式$A\mathbf{x}=\mathbf{b}$两端左乘$E$可得，方程\[A\mathbf{x}=\mathbf{b}\]的任意解也是方程\[EA\mathbf{x}=E\mathbf{b}\]的解。将这个方程左乘$E^{-1}$可得，其任意解是下述方程\[E^{-1}EA\mathbf{x}=E^{-1}E\mathbf{b}\]的解，也就是原方程$A\mathbf{x}=\mathbf{b}$的解。因此，行变换不改变方程组的解集。
 
@@ -248,7 +248,7 @@
     \item $\left\{\begin{array}{rrrrrrrrrrrr}3x_1&-&x_2&+&x_3&-&x_4&+&2x_5&=&5\\x_1&-&x_2&-&x_3&-&2x_4&-&x_5&=&2\\5x_1&-&2x_2&+&x_3&-&3x_4&+&3x_5&=&10\\2x_1&-&x_2&&&-&2x_4&+&x_5&=&5\end{array}\right.$
   \end{probenumerate}
   解这些方程组。将解写成向量形式。
-  \item 求出向量方程\[x_1\mathbf{v}_1+x_2\mathbf{v}_2+x_3\mathbf{v}_3=\mathbf{0},\]的{\bf 全部}解，其中$\mathbf{v}_{1}=(1,1,0)^{T},\mathbf{v}_{2}=(0,1,1)^{T},\mathbf{v}_{3}=(1,0,1)^{T}$。关于向量组$\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3$的线性无关性（线性相关性），你可以得出什么结论？
+  \item 求出向量方程\[x_1\mathbf{v}_1+x_2\mathbf{v}_2+x_3\mathbf{v}_3=\mathbf{0}\]的{\bf 全部}解，其中$\mathbf{v}_{1}=(1,1,0)^{T},\mathbf{v}_{2}=(0,1,1)^{T},\mathbf{v}_{3}=(1,0,1)^{T}$。关于向量组$\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3$的线性无关性（线性相关性），你可以得出什么结论？
 \end{problemset}
 
 \section{主元分析}
@@ -411,7 +411,7 @@
 
 上述算法有好几种解释。第一种（也是比较朴素的一种）是：我们知道对于可逆矩阵$A$，向量$A^{-1}\mathbf{b}$是方程$A\mathbf{x}=\mathbf{b}$的解。所以为了求出$A^{-1}$的第$k$列，我们需要求出$A\mathbf{x}=\mathbf{e}_k$的解，其中$\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n$是$\mathbb{R}^n$的标准基。上述算法就是同时解了如下$n$个方程\[A\mathbf{x}=\mathbf{e}_k,\quad k=1,2,\ldots,n\]
 
-我们再展示一种更为“高级”的解释。之前我们讨论过，每次行变换都可通过左乘初等矩阵来实现。令$E_{1},E_{2},\ldots,E_{N}$是对应于我们所做的行变换的初等矩阵，并令$E=E_{N}\cdots E_{2}E_{1}$为它们的乘积\footnote{尽管此处顺序无关紧要，但请注意，若行变换$E_1$是最先进行的，那么在乘积中$E_1$是最右侧的一项。}。我们知道行变换可将$A$变为恒等矩阵，也即$EA=I$，故$E=A^{-1}$。而同样的行变换作用于扩充的矩阵$(A|I)$，会将其变为$(EA|E) = (I|A^{-1})$。{\hfill \qedsymbol}
+我们再展示一种更为“高级”的解释。之前我们讨论过，每次行变换都可通过左乘初等矩阵来实现。令$E_{1},E_{2},\ldots,E_{N}$是对应于我们所做的行变换的初等矩阵，并令$E=E_{N}\cdots E_{2}E_{1}$为它们的乘积\footnote{这里虽不必深究乘积的写法，但请注意，若行变换$E_1$是最先进行的，那么在乘积中$E_1$是最右侧的一项。}。我们知道行变换可将$A$变为恒等矩阵，也即$EA=I$，故$E=A^{-1}$。而同样的行变换作用于扩充的矩阵$(A|I)$，会将其变为$(EA|E) = (I|A^{-1})$。{\hfill \qedsymbol}
 
 这种运用初等矩阵的“高级”解释蕴涵了之后常用到的一个重要命题：
 
@@ -484,7 +484,7 @@
   若$\dim V$是有限值，则称$V$是{\bf 有限维的}；否则称其为{\bf 无限维的}。\index{维数（dimension）}\index{有限维（finite-dimensional）}
 \end{definition*}
 
-命题 \ref{prop:basis_same_size} 确保了维数是定义完善的，也即，它并不依赖于基的选取。
+命题 \ref{prop:basis_same_size} 确保了维数是良定义的，也即，它并不依赖于基的选取。
 
 第 \ref{chap:BasicNotion} 章的命题 \ref{prop:generating_contain_basis} 表明，向量空间$V$的任意有限张成组都包含一个基。由此立得
 \begin{proposition}
@@ -532,7 +532,7 @@
   此外，若$\dim V= \dim W$，则$V=W$（仍假设$V$是$W$的子空间）。
 \end{theorem}
 \begin{remark*}
-  这个定理乍一看似乎再平常不过了——似乎只是命题 \ref{prop:arbit_li_no_more} 的简单推论。然而，仅在已有$V$的基时，才能应用命题 \ref{prop:arbit_li_no_more}。但此处我们只有$W$的基，并且无法确定该基中有多少向量属于$V$。事实上，$W$的这个基中可能没有一个向量属于$V$——很容易举出这样的例子。
+  这个定理乍一看再平常不过了——似乎只是命题 \ref{prop:arbit_li_no_more} 的简单推论。然而，仅在已有$V$的基时，才能应用命题 \ref{prop:arbit_li_no_more}。但此处我们只有$W$的基，并且无法确定该基中有多少向量属于$V$。事实上，$W$的这个基中可能没有一个向量属于$V$——很容易举出这样的例子。
 \end{remark*}
 
 \begin{proof}[定理~\ref{thm:subspace_finite_dimensional}~的证明]
@@ -660,7 +660,7 @@
 
 为计算矩阵的基本子空间和秩，需要做行化简。也即，令$A$为矩阵，$A_{\mathrm{e}}$为其阶梯形：
 \begin{enumerate}
-  \item \textbf{原}矩阵$A$的主列（即做行变换之后，所得阶梯形中具有主元的那些列）就是$\rg A$的一个基。
+  \item 先在阶梯形中找出主元所在的列，再取\textbf{原}矩阵 $A$ 中相应的列，它们就是$A$的主列，这些列形成$\rg A$的一个基。
   \item 阶梯形$A_{\mathrm{e}}$的主{\bf 行}（即具有主元的行）给出了行空间的一个基。当然，也可以取原矩阵的转置并做行变换。但是，如果我们已经得到$A$的阶梯形（比如说在计算$\rg A$的过程中），那么我们就可马上得到$\rg A^T$。
   \item 为了求出零空间$\ker A$的基，需要解齐次方程$A\mathbf{x}=\mathbf{0}$：细节参见下面示例。
 \end{enumerate}
@@ -698,7 +698,7 @@
 下面我们解释列空间$\rg A$的基的求法为何奏效。首先，注意到$A$的\textbf{简化阶梯形}$A_{\mathrm{re}}$的主列形成$\rg A_{\mathrm{re}}$的基（并不是原矩阵列空间的基，而是其简化阶梯形列空间的基！）。因为行变换仅仅是左乘可逆矩阵，所以它并不改变线性无关关系。因此，{\bf 原}矩阵$A$的主列也是线性无关的。
 
 现在我们说明$A$的主列张成$A$的列空间。令$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}$是$A$的主列，并令$\mathbf{v}$是$A$的任意一列。我们要证明：$\mathbf{v}$可表示成主列$\mathbf{v}_{1},\mathbf{v}_{2},\ldots,\mathbf{v}_{r}$的线性组合\[\mathbf{v}=\alpha_1\mathbf{v}_1+\alpha_2\mathbf{v}_2+\cdots+\alpha_r\mathbf{v}_r.\]
-简化阶梯形$A_{\mathrm{re}}$是由$A$左乘初等矩阵得到的：\[A_{\mathrm{re}}=EA\]
+依次用初等矩阵左乘$A$，可得其简化阶梯形$A_{\mathrm{re}}$：\[A_{\mathrm{re}}=EA\]
 其中$E$是一系列初等矩阵的积，因此$E$是可逆矩阵。向量$E\mathbf{v}_{1},E\mathbf{v}_{2},\ldots,$ $E\mathbf{v}_{r}$是$A_{\mathrm{re}}$的主列，而$A$的其中一列$\mathbf{v}$被变换为$A_{\mathrm{re}}$的一列$E\mathbf{v}$。因为$A_{\mathrm{re}}$的主列形成$\rg A_{\mathrm{re}}$的基，所以向量$E\mathbf{v}$可表示为它们的线性组合\[E\mathbf{v}=\alpha_1E\mathbf{v}_1+\alpha_2E\mathbf{v}_2+\ldots+\alpha_rE\mathbf{v}_r.\]
 将该等式两端同时左乘$E^{-1}$，可得如下表达式\[\mathbf{v}=\alpha_1\mathbf{v}_1+\alpha_2\mathbf{v}_2+\cdots+\alpha_r\mathbf{v}_r,\]
 因此$A$的主列的确张成$\rg A$。
@@ -714,7 +714,7 @@
 
 对于变换$A$和集合$X$，我们记$A(X)$是所有可被表示成$y=A(x),$ $x\in X$的元素$y$所成的集合\[A(X):=\{y=A(x):x\in X\}.\]
 
-若$A$是$m\times n$矩阵，$A_{\mathrm{e}}$是其阶梯形，由$A$左乘初等矩阵得到：\[A_{\mathrm{e}}=EA\]
+若$A$是$m\times n$矩阵，依次用初等矩阵左乘$A$，得到其阶梯形\[A_{\mathrm{e}}=EA\]
 其中$E$是$m\times m$可逆矩阵（初等矩阵的积）。那么\[\rg A_{\mathrm{e}}^T=\rg (A^TE^T)=A^T(\rg E^T)=A^T(\mathbb{R}^m)=\rg A^T,\]
 因此，的确有$\rg A^T = \rg A_{\mathrm{e}}^T$。
 
@@ -795,13 +795,13 @@
 
 本小节给出补全为基的一种更为实用的方法。
 
-首先，注意到如果$m\times n$矩阵具有阶梯形，那么它的非零行（显然线性无关）很容易被补全为整个空间$\mathbb{F}^n$的基：只需在合适位置加入几行，使所得矩阵仍然具有阶梯形并在每列都有主元。
+首先，注意到如果$m\times n$矩阵具有阶梯形，那么这个阶梯形矩阵的非零行（显然线性无关）很容易被补全为整个空间$\mathbb{F}^n$的基：只需在合适位置加入几行，保持其为阶梯形并使其每列都有主元。
 
 这样，新矩阵的非零行就形成一个基，并且我们还可以按任意次序列出它们，因为向量组是否为基并不取决于向量的次序。
 
 现假设有线性无关向量$\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_r\in\mathbb{F}^n$。考虑各行是$\mathbf{v}_{1}^{T},\mathbf{v}_{2}^{T},\ldots,$ $\mathbf{v}_{r}^{T}$的矩阵$A$，做行变换得到其阶梯形$A_\mathrm{e}$。前面我们讨论过，很容易将$A_\mathrm{e}$的行补全为$\mathbb{F}^n$的基。而且，用于将$A_\mathrm{e}$的行补全为基的向量也能将原向量$\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_r$补全为基。
 
-为看出这一点，令向量$\mathbf{v}_{r+1},\ldots,\mathbf{v}_{n}$将$A_\mathrm{e}$的行补全为$\mathbb{F}^n$的基。那么，如果我们向矩阵$A_\mathrm{e}$加入行向量$\mathbf{v}_{r+1}^{T},\ldots,\mathbf{v}_{n}^{T}$，就能得到一个可逆矩阵\footnote{就是在加入向量后将所有零行全部去掉。下面向$A$（原矩阵）加入向量时，也要把对应的非主行去掉。——译者注}。称该矩阵为$\widetilde{A}_{\mathrm{e}}$，并令$\widetilde{A}$为向$A$加入行向量$\mathbf{v}_{r+1}^{T},\ldots,\mathbf{v}_{n}^{T}$所得的矩阵。矩阵$\widetilde{A}_{\mathrm{e}}$可由$\widetilde{A}$通过行变换得到，因此\[\widetilde{A}_{\mathrm{e}} = E\widetilde{A},\]其中$E$是行变换对应初等矩阵的积。那么$\widetilde{A}=E^{-1}\widetilde{A}_{\mathrm{e}}$，则$\widetilde{A}$是一系列可逆矩阵的积，故可逆。
+为看出这一点，令向量$\mathbf{v}_{r+1},\ldots,\mathbf{v}_{n}$将$A_\mathrm{e}$的行补全为$\mathbb{F}^n$的基。那么，如果我们向矩阵$A_\mathrm{e}$加入行向量$\mathbf{v}_{r+1}^{T},\ldots,\mathbf{v}_{n}^{T}$，就能得到一个可逆矩阵。称该矩阵为$\widetilde{A}_{\mathrm{e}}$，并令$\widetilde{A}$为向$A$加入行向量$\mathbf{v}_{r+1}^{T},\ldots,\mathbf{v}_{n}^{T}$所得的矩阵。矩阵$\widetilde{A}_{\mathrm{e}}$可由$\widetilde{A}$通过行变换得到，因此\[\widetilde{A}_{\mathrm{e}} = E\widetilde{A},\]其中$E$是行变换对应初等矩阵的积。那么$\widetilde{A}=E^{-1}\widetilde{A}_{\mathrm{e}}$，则$\widetilde{A}$是一系列可逆矩阵的积，故可逆。
 
 这就意味着$\widetilde{A}$的行形成$\mathbb{F}^n$的基，即满足了我们的需求。
 

@@ -39,7 +39,7 @@
 \end{proof}
 
 \begin{remark*}
-    注意，此证明中引入的子空间$E=\mathbf{u}_1^\perp$在$A$下不是不变的\footnote{不变子空间的概念在本书第 \ref{chap:SpectralAdvanced} 章第 \ref{subsec:invariant_subspace} 节介绍。——译者注。}，即$AE\subset E$并不一定成立。这意味着$A_1$不是$A$的一部分，而是由$A$构造出来的算子。
+    注意，此证明中引入的子空间$E=\mathbf{u}_1^\perp$未必是$A$的不变子空间\footnote{不变子空间的概念在本书第 \ref{chap:SpectralAdvanced} 章第 \ref{subsec:invariant_subspace} 节介绍。——译者注。}，即$AE\subset E$并不一定成立。这意味着$A_1$不是$A$的一部分，而是由$A$构造出来的算子。
 
     还请注意，$AE\subset E$当且仅当记作$\ast$的所有元素（即第一行中除了$\lambda_1$以外的元素）都是零。
 \end{remark*}
@@ -47,7 +47,7 @@
 \begin{remark*}
     注意，即便$A$是实矩阵，矩阵$U$和$T$还是可能有复数元素。比如，旋转矩阵
     \[\begin{pNiceMatrix}[margin]\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pNiceMatrix},\quad\alpha\neq k\pi,k\in\mathbb{Z}\]
-    就不幺正等价于实上三角矩阵（甚至不会与之相似）。的确如此：该矩阵的特征值是复数，而上三角矩阵的特征值恰为对角元。
+    就不幺正等价于实上三角矩阵（甚至不会与之相似）。的确如此：该矩阵的特征值都不是实数，而上三角矩阵的特征值恰为对角元。
 \end{remark*}
 
 \begin{remark*}
@@ -373,7 +373,7 @@ $A$的模显示了变换$A$的“大小”：
     \[\|U_0\mathbf{x}\|=\|A\mathbf{v}\|=\||A|\mathbf{v}\|=\|\mathbf{x}\|\]
     这样看来，$U_0$是从$\rg |A|$到$X$的等距变换。
 
-    但首先，我们需要证明$U_0$是定义完善的。设另一个向量$\mathbf{v}_1$满足$\mathbf{x}=|A|\mathbf{v}_1$。这样，由$\mathbf{x}=|A|\mathbf{v}=|A|\mathbf{v}_1$可得，$\mathbf{v}-\mathbf{v}_1\in\ker|A|=\ker A$（据推论 \ref{cor:ker_a_ker_moda}），所以$A\mathbf{v}=A\mathbf{v}_1$，这意味着$U_0\mathbf{x}$是定义完善的。
+    但首先，我们需要证明$U_0$是良定义的。设另一个向量$\mathbf{v}_1$满足$\mathbf{x}=|A|\mathbf{v}_1$。这样，由$\mathbf{x}=|A|\mathbf{v}=|A|\mathbf{v}_1$可得，$\mathbf{v}-\mathbf{v}_1\in\ker|A|=\ker A$（据推论 \ref{cor:ker_a_ker_moda}），所以$A\mathbf{v}=A\mathbf{v}_1$，这意味着$U_0\mathbf{x}$是良定义的。
 
     则构造出了$A=U_0|A|$。验证$U_0$是线性变换，留给读者作为习题。
 
@@ -658,7 +658,7 @@ $\|A\|\cdot\|A^{-1}\|$称为矩阵$A$的{\bf 条件数}。它估计了方程的�
     \fbox{矩阵的条件数等于其最大和最小奇异值之比。}
 \end{center}
 
-前面我们推得，$\frac{\|\Delta\mathbf{x}\|}{\|\mathbf{x}\|}\leq\|A^{-1}\|\cdot\|A\|\cdot\frac{\|\Delta\mathbf{b}\|}{\|\mathbf{b}\|}$。不难看出，这个估计是紧的，即可以选取右端项$\mathbf{b}$和误差$\Delta\mathbf{b}$，使得等号成立：
+前面我们推得，$\frac{\|\Delta\mathbf{x}\|}{\|\mathbf{x}\|}\leq\|A^{-1}\|\cdot\|A\|\cdot\frac{\|\Delta\mathbf{b}\|}{\|\mathbf{b}\|}$。不难看出，这个估计无法再改进了，即可以选取右端项$\mathbf{b}$和误差$\Delta\mathbf{b}$，使得等号成立：
 \[\frac{\|\Delta\mathbf{x}\|}{\|\mathbf{x}\|}=\|A^{-1}\|\cdot\|A\|\cdot\frac{\|\Delta\mathbf{b}\|}{\|\mathbf{b}\|}.\]
 只需置$\mathbf{b}=\mathbf{w}_{1}$和$\Delta\mathbf{b}=\alpha\mathbf{w}_{n}$，其中$\mathbf{w}_{1}$和$\mathbf{w}_{n}$分别是奇异值分解$A=W\Sigma V^*$中矩阵$W$的第一列和最后一列，$\alpha\neq 0$是任意标量。此处，按惯例，将奇异值按非增顺序排列为$s_{1}\geq s_{2}\geq\ldots\geq s_{n}$，故$s_1$是最大的奇异值，$s_n$是最小的奇异值。
 
@@ -840,7 +840,7 @@ $\|A\|\cdot\|A^{-1}\|$称为矩阵$A$的{\bf 条件数}。它估计了方程的�
     \end{equation*}
     则因为$U_1$是方阵，所以$U_1$也是幺正的。
 
-    如果$U_1$有复特征值，我们可以对其应用上述步骤，将其大小减少$2$，直至剩余的块只有实特征值。实特征值只能是$+1$或$-1$，因此关于某规范正交基，$U$的矩阵形如
+    如果$U_1$还有非实特征值，我们可以对其应用上述步骤，将其大小减少$2$，直至剩余的块只有实特征值。实特征值只能是$+1$或$-1$，因此关于某规范正交基，$U$的矩阵形如
     \[
         \begin{pNiceMatrix}[margin]
             R_{-\alpha_1}             &               &        &               &        & \Block{2-1}<\LARGE>{0} \\
